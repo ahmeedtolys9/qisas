@@ -1,0 +1,21 @@
+name: import
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -f index.html ]; then echo done-already; exit 0; fi
+          curl -fsSL https://bxrrepjnoreacoqwuion.supabase.co/storage/v1/object/public/qisas-tmp/qisas.tar -o /tmp/q.tar
+          echo "45ef9f9b181df2b3f6b0c4ffd421fd437f7e770c4c34152cad3dffa08bea0ea3  /tmp/q.tar" | sha256sum -c
+          tar -xf /tmp/q.tar
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add index.html .nojekyll audio
+          git commit -q -m "qisas app and audio"
+          git push
