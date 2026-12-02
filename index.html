@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>تحدّي القصص ⭐</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Baloo+Bhaijaan+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ef;--ink:#1e1b4b;--mut:#6b6893;--card:#fff;--line:#eadfce;--m:#2563eb;--f:#db2777;--ok:#10b981;--bad:#ef4444;--gold:#f59e0b;--pri:#7c3aed;--tea:#0ea5a4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo Bhaijaan 2","Geeza Pro","Segoe UI",Tahoma,sans-serif}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 90px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(135deg,#7c3aed,#0ea5a4);color:#fff;border-radius:22px;padding:12px 16px;box-shadow:0 6px 18px #7c3aed33}
+.top h1{margin:0;font-size:26px;flex:1}
+.pill{background:#ffffff26;border-radius:99px;padding:6px 14px;font-weight:800;font-size:17px;white-space:nowrap}
+.lvl{margin-top:10px;background:#fff;border-radius:16px;padding:10px 14px;display:flex;gap:12px;align-items:center;border:2px solid var(--line)}
+.bar{flex:1;height:14px;background:#efe7fb;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f97316);border-radius:9px;transition:width .6s}
+.mission{margin:14px 0;background:#fff3c4;border:2px dashed var(--gold);border-radius:18px;padding:12px 16px;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.sc{background:#fff;border-radius:20px;padding:14px;text-align:center;border:3px solid var(--line);position:relative;transition:transform .15s}
+.sc:active{transform:scale(.97)}
+.sc .em{font-size:52px}.sc h3{margin:4px 0 2px;font-family:"Noto Naskh Arabic",serif;font-size:21px}
+.sc .sk{font-size:13px;color:var(--mut);min-height:34px}
+.sc .st{font-size:22px;letter-spacing:2px}
+.sc.lock{opacity:.5;filter:grayscale(.7)}.sc.lock:after{content:"🔒";position:absolute;top:8px;left:10px;font-size:24px}
+.sc.next{border-color:var(--gold);box-shadow:0 0 0 4px #fde68a}
+.num{position:absolute;top:8px;right:10px;background:var(--pri);color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px;font-weight:800}
+.btn{background:var(--pri);color:#fff;border-radius:16px;padding:12px 22px;font-size:20px;font-weight:800;box-shadow:0 4px 0 #5b21b6}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #5b21b6}
+.btn.g{background:var(--ok);box-shadow:0 4px 0 #047857}.btn.o{background:#f97316;box-shadow:0 4px 0 #c2410c}.btn.w{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn.big{font-size:26px;padding:16px 34px}
+.hide{display:none!important}
+/* story */
+.shead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.shead h2{margin:0;font-family:"Noto Naskh Arabic",serif;font-size:30px;flex:1}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.steps button{background:#fff;border:2px solid var(--line);border-radius:99px;padding:6px 14px;font-size:16px;font-weight:700;color:var(--mut)}
+.steps button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.steps button.done{border-color:var(--ok);color:var(--ok)}
+.lay{display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:start}
+@media (max-width:900px){.lay{grid-template-columns:1fr}}
+.paper{background:#fff;border-radius:22px;padding:22px 26px;border:2px solid var(--line);position:relative}
+.text{font-family:"Noto Naskh Arabic","Geeza Pro",serif;font-size:29px;line-height:2.15;transition:filter .4s}
+.text p{margin:0 0 6px}
+.text.blur{filter:blur(9px);user-select:none;pointer-events:none}
+.w{border-radius:8px;padding:0 2px;cursor:pointer}
+.w.g{background:#fef3c7;border-bottom:3px dotted var(--gold)}
+.w.unk{background:#fecaca!important;border-bottom:3px solid var(--bad)}
+.w.sel{outline:3px solid var(--pri)}
+.tbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.clock{font-size:40px;font-weight:800;background:var(--ink);color:#fde68a;border-radius:16px;padding:2px 18px;min-width:130px;text-align:center;font-variant-numeric:tabular-nums}
+.goal{font-size:18px;background:#ede9fe;border-radius:12px;padding:6px 12px}
+.side{position:sticky;top:10px}
+.wc{background:#fff;border:3px solid var(--pri);border-radius:22px;padding:16px;text-align:center}
+.wc .pic{font-size:84px;line-height:1.1}
+.wc .ww{font-family:"Noto Naskh Arabic",serif;font-size:34px;font-weight:700}
+.wc .mean{font-size:21px;margin:6px 0}
+.wc .en{direction:ltr;font-family:system-ui,sans-serif;font-size:18px;color:var(--tea);font-weight:600}
+.wc .ex{background:#f5f3ff;border-radius:14px;padding:10px;margin-top:10px;font-family:"Noto Naskh Arabic",serif;font-size:22px}
+.wc .row{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.wc .row button{font-size:16px;padding:8px 12px}
+.hint{color:var(--mut);font-size:17px;text-align:center;padding:24px 8px}
+.unkbox{margin-top:12px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px}
+.chip{display:inline-block;background:#fee2e2;border-radius:99px;padding:3px 12px;margin:3px;font-family:"Noto Naskh Arabic",serif;font-size:19px}
+@media (max-width:900px){
+ .side{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;padding:0 8px 8px;transform:translateY(110%);transition:transform .25s}
+ .side.open{transform:none}
+ .side .wc{box-shadow:0 -6px 24px #0003;max-height:62vh;overflow:auto}
+ .side .unkbox{display:none}
+ .text{font-size:26px}
+}
+.res{background:#ecfdf5;border:3px solid var(--ok);border-radius:20px;padding:16px;margin-top:14px;font-size:20px;text-align:center}
+.res b{font-size:30px}
+/* quiz */
+.qz{background:#fff;border-radius:22px;padding:22px;border:2px solid var(--line);max-width:760px;margin:0 auto}
+.qz .qn{color:var(--mut);font-size:16px}
+.qz .qq{font-family:"Noto Naskh Arabic",serif;font-size:30px;margin:8px 0 16px;line-height:1.7}
+.qz .qq .pic{font-size:70px;display:block}
+.opts{display:grid;gap:10px}
+.opt{background:#f8f5ff;border:3px solid #e4dcfb;border-radius:16px;padding:12px;font-family:"Noto Naskh Arabic",serif;font-size:26px;color:var(--ink);text-align:center}
+.opt.ok{background:#d1fae5;border-color:var(--ok)}.opt.no{background:#fee2e2;border-color:var(--bad);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.rule{background:#eff6ff;border:2px solid #bfdbfe;border-radius:18px;padding:14px 16px;font-family:"Noto Naskh Arabic",serif;font-size:22px;line-height:1.9;max-width:760px;margin:0 auto 14px}
+.rule .en{direction:ltr;text-align:left;font-family:system-ui,sans-serif;font-size:15px;color:#475569;background:#fff;border-radius:10px;padding:6px 10px;margin-top:6px}
+b.m{color:var(--m)}b.f{color:var(--f)}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;min-height:62px;margin:10px 0}
+.tile{background:#fff7ed;border:3px solid #fed7aa;border-radius:14px;padding:6px 16px;font-family:"Noto Naskh Arabic",serif;font-size:26px}
+.ansline{border:3px dashed #c4b5fd;border-radius:16px;background:#faf5ff}
+.center{text-align:center}
+.big-emoji{font-size:80px}
+.fb{font-size:22px;min-height:36px;text-align:center;margin-top:10px;font-weight:800}
+.modal{position:fixed;inset:0;background:#1e1b4b99;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .box{background:#fff;border-radius:26px;padding:26px;max-width:520px;width:100%;text-align:center}
+.modal input{font:inherit;font-size:26px;border:3px solid var(--line);border-radius:14px;padding:10px;width:100%;text-align:center;margin:12px 0}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badge{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 10px;font-size:15px}
+.badge.off{opacity:.35;filter:grayscale(1)}
+.fx{position:fixed;pointer-events:none;font-size:34px;z-index:99;animation:fly 1.4s ease-out forwards}
+@keyframes fly{to{transform:translateY(-60vh) rotate(260deg);opacity:0}}
+.net{font-size:13px;color:var(--mut);text-align:center;margin-top:20px}
+#cap{position:fixed;left:16px;bottom:16px;max-width:min(560px,calc(100vw - 32px));background:#1e1b4b;color:#fff;border-radius:20px;padding:12px 18px;z-index:60;box-shadow:0 10px 30px #0004;transform:translateY(140%);opacity:0;transition:all .3s}
+#cap.on{transform:none;opacity:1}
+#cap small{color:#fde68a;font-size:15px}#cap div{font-family:"Noto Naskh Arabic",serif;font-size:32px;line-height:1.8}
+@media (max-width:900px){#cap{left:8px;right:8px;top:8px;bottom:auto;max-width:none;transform:translateY(-140%)}#cap.on{transform:none}}
+.tog{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:6px 12px;font-size:16px}
+.sylbox{font-family:"Noto Naskh Arabic","Geeza Pro",serif;font-weight:700;line-height:1.85;margin:14px 0 18px;min-height:140px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;row-gap:.15em}
+.swd{display:inline-block;white-space:nowrap;-webkit-text-stroke:.022em currentColor;paint-order:stroke fill}
+.swd span{-webkit-text-stroke:.022em currentColor}
+.swd.sep{display:inline-flex;gap:.12em}
+.swd.sep .sy{display:inline-block;border:4px solid;border-radius:.22em;padding:0 .14em;cursor:pointer;transition:transform .15s,background .15s;user-select:none}
+.swd.sep .sy.hit{background:#fef08a!important;transform:scale(1.07);box-shadow:0 4px 0 #0002}
+.swd.sep .sy.no{animation:shake .35s}
+.gap{display:inline-block;width:1em}
+.sylbox .swd:not(.sep){margin:0 .18em}
+.win{background:#ecfdf5;border:3px solid var(--ok);border-radius:20px;padding:14px;max-width:640px;margin:0 auto}
+.sylban{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fde68a,#fdba74);border-radius:20px;padding:12px 18px;margin:0 0 14px;cursor:pointer;box-shadow:0 4px 0 #f59e0b}
+.sylban .em{font-size:48px}.sylban b{font-size:24px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="modal"></div>
+<script>
+// القصص العشر — النص مكتوب بالتشكيل، و{الكلمة|المفتاح} كلمة لها بطاقة معنى.
+// g: المفتاح: [الكلمة، المعنى بالعربية، بالإنجليزية، صورة، جملة مثال]
+// q: أسئلة الفهم [السؤال، الخيارات، رقم الصحيح]
+// gr: تدريب القاعدة [السؤال، الخيارات، رقم الصحيح] — تُخلط الخيارات عند العرض
+// build: كلمات جملة يرتّبها بالترتيب الصحيح
+const STORIES = [
+{
+ t:'القَلَمُ الأَحْمَرُ', e:'🖍️', skill:'الألوان: أحمر / حمراء — هذا / هذه',
+ rule:'اللون يتغيّر مع المؤنّث: قَلَمٌ <b class="m">أَحْمَرُ</b> — وَرْدَةٌ <b class="f">حَمْراءُ</b>. ونقول: <b class="m">هذا</b> قَلَمٌ — <b class="f">هذه</b> وَرْدَةٌ.',
+ ruleEn:'A red pen = قلم أحمر, but a red flower = وردة حمراء. هذا for a "he" word, هذه for a "she" word.',
+ text:`عِنْدَ سامي {عُلْبَةُ أَلْوانٍ|box} جَديدَةٌ. فيها {قَلَمٌ|pen} {أَحْمَرُ|red}، وَقَلَمٌ {أَزْرَقُ|blue}، وَقَلَمٌ {أَخْضَرُ|green}، وَقَلَمٌ {أَصْفَرُ|yellow}.
+{رَسَمَ|drew} سامي تُفّاحَةً {حَمْراءَ|red}، وَ{سَماءً|sky} {زَرْقاءَ|blue}، وَ{شَجَرَةً|tree} {خَضْراءَ|green}، وَ{شَمْسًا|sun} {صَفْراءَ|yellow}.
+جاءَتْ {أُخْتُهُ|sister} لَيْلى وَقالَتْ: «{هذِهِ|this_f} {رَسْمَةٌ|drawing} جَميلَةٌ يا سامي!»
+قالَ سامي: «{هذا|this_m} القَلَمُ الأَحْمَرُ {هَدِيَّةٌ|gift} لَكِ يا لَيْلى.»
+{فَرِحَتْ|happy} لَيْلى، وَرَسَمَتْ {وَرْدَةً|rose} حَمْراءَ.`,
+ g:{
+  box:['عُلْبَةُ أَلْوانٍ','صندوق صغير فيه أقلام ملوّنة','a box of colours','🖍️','عندي علبة ألوان فيها عشرة أقلام.'],
+  pen:['قَلَمٌ','أداة نكتب بها ونرسم','pen / pencil','✏️','هذا قلمٌ جديد.'],
+  red:['أَحْمَرُ / حَمْراءُ','لون الفراولة والتفاحة','red','🔴','قلمٌ أحمرُ — تفّاحةٌ حمراءُ'],
+  blue:['أَزْرَقُ / زَرْقاءُ','لون السماء والبحر','blue','🔵','قلمٌ أزرقُ — سماءٌ زرقاءُ'],
+  green:['أَخْضَرُ / خَضْراءُ','لون العشب وأوراق الشجر','green','🟢','قلمٌ أخضرُ — شجرةٌ خضراءُ'],
+  yellow:['أَصْفَرُ / صَفْراءُ','لون الموز والشمس','yellow','🟡','موزٌ أصفرُ — شمسٌ صفراءُ'],
+  drew:['رَسَمَ','عمل صورة بالقلم','drew','🎨','رسم أخي بيتًا كبيرًا.'],
+  sky:['سَماءٌ','الفضاء الأزرق فوقنا','sky','🌤️','السماءُ زرقاءُ اليوم.'],
+  tree:['شَجَرَةٌ','نبات كبير له جذع وأوراق','tree','🌳','في حديقتنا شجرةٌ عالية.'],
+  sun:['شَمْسٌ','نجم كبير يعطينا الضوء والدفء','sun','☀️','الشمسُ ساطعةٌ في الصباح.'],
+  sister:['أُخْتٌ','بنت من أبي وأمي','sister','👧','أختي تحبّ الرسم.'],
+  this_f:['هذِهِ','نشير بها إلى شيء مؤنّث قريب','this (she-word)','👉','هذه وردةٌ — هذه سيّارةٌ'],
+  this_m:['هذا','نشير بها إلى شيء مذكّر قريب','this (he-word)','👉','هذا قلمٌ — هذا بابٌ'],
+  drawing:['رَسْمَةٌ','صورة نرسمها بأيدينا','a drawing','🖼️','علّقتُ رسمتي على الجدار.'],
+  gift:['هَدِيَّةٌ','شيء نعطيه لشخص نحبّه','gift / present','🎁','أعطتني جدّتي هديةً جميلة.'],
+  happy:['فَرِحَتْ','صارت سعيدة','she became happy','😊','فرحت أمي بالهدية.'],
+  rose:['وَرْدَةٌ','زهرة جميلة لها رائحة طيبة','rose / flower','🌹','في الحديقة وردةٌ حمراءُ.']
+ },
+ q:[['ماذا عند سامي؟',['علبة ألوان جديدة','كرة جديدة','حقيبة جديدة'],0],
+    ['ما لون الشمس التي رسمها سامي؟',['حمراء','صفراء','زرقاء'],1],
+    ['ماذا أعطى سامي أخته ليلى؟',['القلم الأحمر','القلم الأخضر','التفّاحة'],0]],
+ gr:[['تُفّاحَةٌ ……',['حَمْراءُ','أَحْمَرُ'],0],
+     ['قَلَمٌ ……',['أَزْرَقُ','زَرْقاءُ'],0],
+     ['…… وَرْدَةٌ',['هذه','هذا'],0],
+     ['…… قَلَمٌ',['هذا','هذه'],0],
+     ['شَجَرَةٌ ……',['خَضْراءُ','أَخْضَرُ'],0]],
+ build:['هذِهِ','وَرْدَةٌ','حَمْراءُ']
+},
+{
+ t:'في السّوقِ', e:'🍉', skill:'الصفة تأتي بعد الاسم وتتبعه — هو / هي',
+ rule:'الصفة تأتي <b>بعد</b> الاسم، وتكون مثله: بَيْتٌ <b class="m">كَبيرٌ</b> — بِطّيخَةٌ <b class="f">كَبيرَةٌ</b>. وللشيء المؤنّث نقول <b class="f">هِيَ</b>، وللمذكّر <b class="m">هُوَ</b>.',
+ ruleEn:'English: a big house (adjective first). Arabic: بيتٌ كبيرٌ (adjective AFTER the noun). "it" = هو or هي.',
+ text:`ذَهَبَ سامي مَعَ أُمِّهِ إلى {السّوقِ|market}. السّوقُ كَبيرٌ وَ{مَليءٌ|full} بِالنّاسِ.
+رَأى سامي {مَوْزًا|banana} أَصْفَرَ، وَ{بُرْتُقالًا|orange} كَبيرًا، وَ{عِنَبًا|grapes} أَخْضَرَ.
+قالَتْ أُمُّهُ: «{اخْتَرْ|choose} {فاكِهَةً|fruit} تُحِبُّها.»
+اخْتارَ سامي {بِطّيخَةً|melon} كَبيرَةً. كانَتِ البِطّيخَةُ {ثَقيلَةً|heavy} جِدًّا!
+{حَمَلَها|carried} سامي بِيَدَيْهِ، وَمَشى {بِبُطْءٍ|slowly}.
+قالَ {البائِعُ|seller}: «أَنْتَ وَلَدٌ {قَوِيٌّ|strong}!»
+ضَحِكَ سامي، وَقالَ: «وَهِيَ بِطّيخَةٌ {لَذيذَةٌ|tasty}!»`,
+ g:{
+  market:['السّوقُ','مكان نشتري منه الطعام والأشياء','market','🏪','نشتري الخضار من السوق.'],
+  full:['مَليءٌ','فيه أشياء كثيرة، ليس فارغًا','full','👥','الكوب مليءٌ بالماء.'],
+  banana:['مَوْزٌ','فاكهة صفراء طويلة','banana','🍌','أحبّ الموزَ الأصفرَ.'],
+  orange:['بُرْتُقالٌ','فاكهة مستديرة لونها برتقالي','orange (fruit)','🍊','شربتُ عصير برتقالٍ.'],
+  grapes:['عِنَبٌ','حبّات صغيرة حلوة، خضراء أو بنفسجية','grapes','🍇','العنبُ الأخضرُ لذيذٌ.'],
+  choose:['اخْتَرْ','خُذْ ما تريد من بين أشياء كثيرة','choose!','👆','اخترْ قصّةً تحبّها.'],
+  fruit:['فاكِهَةٌ','مثل التفاح والموز والعنب','fruit','🍎','آكل فاكهةً كلّ يوم.'],
+  melon:['بِطّيخَةٌ','فاكهة كبيرة خضراء، داخلها أحمر','watermelon','🍉','البطّيخةُ كبيرةٌ وثقيلةٌ.'],
+  heavy:['ثَقيلَةٌ','صعب أن نحملها، عكس خفيفة','heavy','🏋️','الحقيبةُ ثقيلةٌ اليوم.'],
+  carried:['حَمَلَها','رفعها بيده وأخذها معه','carried it','🤲','حمل أبي الصندوق.'],
+  slowly:['بِبُطْءٍ','ليس بسرعة','slowly','🐢','تمشي السلحفاة ببطءٍ.'],
+  seller:['البائِعُ','الرجل الذي يبيع الأشياء','seller','🧑‍🌾','أعطاني البائعُ تفّاحةً.'],
+  strong:['قَوِيٌّ','عنده قوّة كبيرة','strong','💪','أخي قويٌّ.'],
+  tasty:['لَذيذَةٌ','طعمها جميل جدًّا','tasty / delicious','😋','الكعكةُ لذيذةٌ.']
+ },
+ q:[['مع مَن ذهب سامي إلى السوق؟',['مع أبيه','مع أمّه','مع أخته'],1],
+    ['ماذا اختار سامي؟',['موزًا','بطّيخة','عنبًا'],1],
+    ['كيف مشى سامي وهو يحمل البطّيخة؟',['بسرعة','ببطء','وهو يجري'],1]],
+ gr:[['بِطّيخَةٌ ……',['كَبيرَةٌ','كَبيرٌ'],0],
+     ['سوقٌ ……',['كَبيرٌ','كَبيرَةٌ'],0],
+     ['اختر الترتيب الصحيح:',['عِنَبٌ أَخْضَرُ','أَخْضَرُ عِنَبٌ'],0],
+     ['أين البطّيخة؟ …… في يد سامي.',['هِيَ','هُوَ'],0],
+     ['وَلَدٌ ……',['قَوِيٌّ','قَوِيَّةٌ'],0]],
+ build:['البِطّيخَةُ','ثَقيلَةٌ','جِدًّا']
+},
+{
+ t:'القِطَّةُ الضّائِعَةُ', e:'🐱', skill:'الفعل مع المذكّر والمؤنّث',
+ rule:'الفعل يتغيّر أيضًا! المضارع: <b class="m">يَـ</b>لْعَبُ للمذكّر و<b class="f">تَـ</b>لْعَبُ للمؤنّث. الماضي: نضيف <b class="f">ـتْ</b> للمؤنّث: شَرِبَ ← شَرِبَ<b class="f">تْ</b>.',
+ ruleEn:'He plays = يلعب, She plays = تلعب. He drank = شرب, She drank = شربت.',
+ text:`في الصَّباحِ، {سَمِعَتْ|heard} لَيْلى {صَوْتًا|sound} {ضَعيفًا|weak}: «مِياو... مِياو...»
+{نَظَرَتْ|looked} {تَحْتَ|under} السَّيّارَةِ، فَ{وَجَدَتْ|found} قِطَّةً صَغيرَةً {بَيْضاءَ|white}.
+كانَتِ القِطَّةُ {خائِفَةً|scared} وَ{جائِعَةً|hungry}.
+{رَكَضَ|ran} سامي إلى {المَطْبَخِ|kitchen}، وَ{أَحْضَرَ|brought} {صَحْنًا|bowl} فيهِ {حَليبٌ|milk}.
+شَرِبَتِ القِطَّةُ الحَليبَ، ثُمَّ لَعِبَتْ مَعَ لَيْلى.
+في {المَساءِ|evening}، جاءَ {جارُهُمْ|neighbor} وَقالَ: «هذِهِ قِطَّتي! {أَبْحَثُ|search} عَنْها مُنْذُ أَمْسِ.»
+{شَكَرَ|thanked} الجارُ سامي وَلَيْلى، وَقالَ: «أَنْتُما طِفْلانِ {رائِعانِ|great}!»`,
+ g:{
+  heard:['سَمِعَتْ','وصل الصوت إلى أذنها','she heard','👂','سمعتْ أمي صوت الجرس.'],
+  sound:['صَوْتٌ','ما نسمعه بآذاننا','sound / voice','🔊','صوتُ العصفور جميل.'],
+  weak:['ضَعيفٌ','ليس قويًّا','weak / quiet','🔈','كان صوتُ القطّة ضعيفًا.'],
+  looked:['نَظَرَتْ','رأت بعينيها','she looked','👀','نظرتْ ليلى إلى السماء.'],
+  under:['تَحْتَ','في المكان الأسفل، عكس فوق','under','⬇️','الكرةُ تحتَ الطاولة.'],
+  found:['وَجَدَتْ','رأت الشيء الذي تبحث عنه','she found','🔍','وجدتْ أختي قلمها.'],
+  white:['بَيْضاءُ / أَبْيَضُ','لون الحليب والثلج','white','⚪','قطّةٌ بيضاءُ — قميصٌ أبيضُ'],
+  scared:['خائِفَةٌ','تشعر بالخوف','scared','😨','كانت القطّةُ خائفةً من الكلب.'],
+  hungry:['جائِعَةٌ','تريد أن تأكل','hungry','🍽️','أنا جائعٌ، أريد الغداء.'],
+  ran:['رَكَضَ','مشى بسرعة كبيرة','ran','🏃','ركض الولدُ في الحديقة.'],
+  kitchen:['المَطْبَخُ','الغرفة التي نطبخ فيها الطعام','kitchen','🍳','أمي في المطبخ.'],
+  brought:['أَحْضَرَ','جاء بالشيء','brought','🤲','أحضر أبي الخبز.'],
+  bowl:['صَحْنٌ','إناء نضع فيه الطعام','bowl / plate','🥣','وضعتُ الأرزّ في الصحن.'],
+  milk:['حَليبٌ','شراب أبيض من البقرة','milk','🥛','أشرب الحليبَ كلّ صباح.'],
+  evening:['المَساءُ','وقت غروب الشمس وبعده','evening','🌆','نلعب في المساء.'],
+  neighbor:['جارٌ','الشخص الذي يسكن قرب بيتنا','neighbour','🏠','جارُنا رجلٌ طيّب.'],
+  search:['أَبْحَثُ','أحاول أن أجد شيئًا','I am looking for','🔎','أبحثُ عن حذائي.'],
+  thanked:['شَكَرَ','قال: شكرًا','thanked','🙏','شكر الولدُ المعلّمة.'],
+  great:['رائِعانِ','ممتازان جدًّا','wonderful (two)','🌟','أنتما صديقان رائعان.']
+ },
+ q:[['أين وجدت ليلى القطّة؟',['تحت السيّارة','فوق الشجرة','في المطبخ'],0],
+    ['ما لون القطّة؟',['سوداء','بيضاء','رمادية'],1],
+    ['مَن صاحب القطّة؟',['المعلّم','الجار','سامي'],1]],
+ gr:[['القِطَّةُ …… الحَليبَ.',['شَرِبَتْ','شَرِبَ'],0],
+     ['سامي …… إلى المطبخ.',['رَكَضَ','رَكَضَتْ'],0],
+     ['لَيْلى …… مع القطّة.',['تَلْعَبُ','يَلْعَبُ'],0],
+     ['الجارُ …… عن قطّته.',['يَبْحَثُ','تَبْحَثُ'],0],
+     ['الشَّمْسُ …… صباحًا. (انتبه: الشمس مؤنّثة!)',['تُشْرِقُ','يُشْرِقُ'],0]],
+ build:['شَرِبَتِ','القِطَّةُ','الحَليبَ']
+},
+{
+ t:'السِّباقُ الكَبيرُ', e:'🏁', skill:'الجملة الاسمية والجملة الفعلية',
+ rule:'الجملة <b class="m">الفعلية</b> تبدأ بفعل: <b class="m">رَكَضَ</b> سامي. الجملة <b class="f">الاسمية</b> تبدأ باسم: <b class="f">سامي</b> مُسْتَعِدٌّ.',
+ ruleEn:'Verbal sentence = starts with a verb (ركض سامي). Nominal sentence = starts with a noun (سامي مستعد).',
+ text:`في يَوْمِ {الرِّياضَةِ|sport}، وَقَفَ الأَطْفالُ عِنْدَ {خَطِّ البِدايَةِ|start}.
+سامي {مُسْتَعِدٌّ|ready}. {قَلْبُهُ|heart} {يَدُقُّ|beats} بِسُرْعَةٍ.
+{صَفَّرَ|whistled} {المُدَرِّبُ|coach}: «واحِد، اثْنانِ، ثَلاثَة... {انْطَلِقوا|go}!»
+رَكَضَ سامي {بِقُوَّةٍ|hard}. كانَ صَديقُهُ عُمَرُ {أَمامَهُ|ahead}.
+{فَجْأَةً|suddenly}، {سَقَطَ|fell} عُمَرُ عَلى الأَرْضِ.
+{تَوَقَّفَ|stopped} سامي، وَ{ساعَدَ|helped} صَديقَهُ عَلى الوُقوفِ.
+وَصَلَ الوَلَدانِ إلى {خَطِّ النِّهايَةِ|finish} مَعًا، في آخِرِ السِّباقِ.
+{صَفَّقَ|clapped} الجَميعُ لَهُما، وَقالَ المُدَرِّبُ: «الصَّديقُ {الوَفِيُّ|loyal} هُوَ {البَطَلُ|hero} الحَقيقِيُّ.»
+أَخَذَ كُلٌّ مِنْ سامي وَعُمَرَ {ميدالِيَّةً ذَهَبِيَّةً|medal}.`,
+ g:{
+  sport:['الرِّياضَةُ','الجري واللعب بالكرة والسباحة','sports','⚽','أحبّ حصّة الرياضة.'],
+  start:['خَطُّ البِدايَةِ','المكان الذي يبدأ منه السباق','start line','🚩','وقف اللاعبون عند خطّ البداية.'],
+  ready:['مُسْتَعِدٌّ','جاهز','ready','✅','أنا مستعدٌّ للاختبار.'],
+  heart:['قَلْبٌ','عضو في الصدر يدقّ دائمًا','heart','❤️','قلبي يدقّ بسرعة.'],
+  beats:['يَدُقُّ','يتحرّك: دُق دُق دُق','beats','💓','يدقّ قلبي عندما أجري.'],
+  whistled:['صَفَّرَ','نفخ في الصفّارة','blew the whistle','📣','صفّر الحَكَمُ فبدأت المباراة.'],
+  coach:['المُدَرِّبُ','الذي يعلّمنا الرياضة','coach','🧢','قال المدرّب: أحسنتم!'],
+  go:['انْطَلِقوا','ابدؤوا الجري الآن!','go!','🚀','انطلقوا يا أبطال!'],
+  hard:['بِقُوَّةٍ','بكلّ قوّته','hard / with strength','💪','ضرب الكرةَ بقوّةٍ.'],
+  ahead:['أَمامَهُ','قبله، في الجهة التي ينظر إليها','in front of him','⬆️','السيّارةُ أمامَ البيت.'],
+  suddenly:['فَجْأَةً','بسرعة، ودون أن نتوقّع','suddenly','⚡','فجأةً انقطع الضوء.'],
+  fell:['سَقَطَ','وقع على الأرض','fell','🤕','سقط الكوبُ من يدي.'],
+  stopped:['تَوَقَّفَ','لم يعد يتحرّك','stopped','✋','توقّف الباص عند المدرسة.'],
+  helped:['ساعَدَ','عمل معه ليسهّل عليه','helped','🤝','ساعدتُ أمّي في المطبخ.'],
+  finish:['خَطُّ النِّهايَةِ','المكان الذي ينتهي فيه السباق','finish line','🏁','وصل أحمد إلى خطّ النهاية.'],
+  clapped:['صَفَّقَ','ضرب يديه معًا فرحًا','clapped','👏','صفّق الطلّاب للفائز.'],
+  loyal:['الوَفِيُّ','الذي لا يترك صديقه أبدًا','loyal / true','🤗','الصديقُ الوفيُّ كنزٌ.'],
+  hero:['البَطَلُ','شخص شجاع وعظيم','hero / champion','🦸','أنت بطلٌ!'],
+  medal:['ميدالِيَّةٌ ذَهَبِيَّةٌ','قطعة لامعة يأخذها الفائز','gold medal','🥇','فاز بميداليةٍ ذهبيّةٍ.']
+ },
+ q:[['ماذا حدث لعمر؟',['سقط على الأرض','فاز بالسباق','نام'],0],
+    ['ماذا فعل سامي؟',['أكمل الجري وحده','ساعد صديقه','رجع إلى البيت'],1],
+    ['مَن البطل الحقيقي عند المدرّب؟',['الأسرع','الصديق الوفيّ','الأطول'],1]],
+ gr:[['«سامي مُسْتَعِدٌّ» جملة:',['اسمية','فعلية'],0],
+     ['«رَكَضَ سامي بِقُوَّةٍ» جملة:',['فعلية','اسمية'],0],
+     ['«سَقَطَ عُمَرُ عَلى الأَرْضِ» جملة:',['فعلية','اسمية'],0],
+     ['«المُدَرِّبُ سَعيدٌ» جملة:',['اسمية','فعلية'],0],
+     ['حوّل إلى جملة اسمية: «ساعَدَ سامي صَديقَهُ»',['سامي ساعَدَ صَديقَهُ','ساعَدَ صَديقَهُ سامي'],0]],
+ build:['سامي','ساعَدَ','صَديقَهُ']
+},
+{
+ t:'كَعْكَةُ أُمّي', e:'🎂', skill:'الفعل الماضي والمضارع والأمر',
+ rule:'<b class="m">الماضي</b>: حدث وانتهى (غَسَلَ). <b class="f">المضارع</b>: يحدث الآن (أُحِبُّ، يَغْسِلُ). <b style="color:#0e9f6e">الأمر</b>: نطلب به شيئًا (اغْسِلْ!).',
+ ruleEn:'Past = غسل (washed). Present = يغسل (washes). Command = اغسل! (wash!)',
+ text:`اليَوْمَ {عيدُ ميلادِ|birthday} أَبي. {قَرَّرَتْ|decided} أُمّي أَنْ {تَصْنَعَ|make} {كَعْكَةً|cake}.
+قالَتْ أُمّي: «يا سامي، {اغْسِلْ|wash} يَدَيْكَ، وَأَحْضِرِ {البَيْضَ|eggs}.»
+غَسَلَ سامي يَدَيْهِ، وَأَحْضَرَ ثَلاثَ بَيْضاتٍ.
+قالَتْ لِلَيْلى: «يا لَيْلى، ضَعي {الدَّقيقَ|flour} وَ{السُّكَّرَ|sugar} في {الوِعاءِ|pot}.»
+{خَلَطَ|mixed} سامي وَلَيْلى كُلَّ شَيْءٍ بِ{المِلْعَقَةِ|spoon}.
+وَضَعَتْ أُمّي الكَعْكَةَ في {الفُرْنِ|oven}. بَعْدَ {نِصْفِ ساعَةٍ|halfhour}، فاحَتْ {رائِحَةٌ|smell} طَيِّبَةٌ.
+{زَيَّنَ|decorated} الطِّفْلانِ الكَعْكَةَ بِالشّوكولاتَةِ وَ{الفَراوِلَةِ|strawberry}.
+في المَساءِ، دَخَلَ أَبي، فَ{صاحَ|shouted} الجَميعُ: «عيدُ ميلادٍ سَعيدٌ!»
+{ابْتَسَمَ|smiled} أَبي وَقالَ: «أَنا أُحِبُّ كَعْكَتَكُمْ، وَأُحِبُّكُمْ أَكْثَرَ!»`,
+ g:{
+  birthday:['عيدُ ميلادٍ','اليوم الذي وُلد فيه الشخص','birthday','🎉','عيد ميلادي في الشتاء.'],
+  decided:['قَرَّرَتْ','اختارت أن تفعل شيئًا','she decided','💭','قرّرتُ أن أقرأ كلّ يوم.'],
+  make:['تَصْنَعُ','تعمل شيئًا بيديها','makes','🛠️','تصنعُ جدّتي الخبزَ.'],
+  cake:['كَعْكَةٌ','حلوى نخبزها في الفرن','cake','🎂','أكلنا كعكةً لذيذةً.'],
+  wash:['اغْسِلْ','نظّفْ بالماء والصابون','wash!','🧼','اغسلْ يديك قبل الأكل.'],
+  eggs:['البَيْضُ','تضعه الدجاجة، نأكله مسلوقًا أو مقليًّا','eggs','🥚','أكلتُ بيضةً في الفطور.'],
+  flour:['الدَّقيقُ','مسحوق أبيض نصنع منه الخبز والكعك','flour','🌾','الخبزُ من الدقيق.'],
+  sugar:['السُّكَّرُ','شيء حلو نضعه في الشاي والحلوى','sugar','🍬','لا أضع سكّرًا كثيرًا.'],
+  pot:['الوِعاءُ','إناء كبير نضع فيه الأشياء','bowl','🥣','وضعتْ أمّي الماء في الوعاء.'],
+  mixed:['خَلَطَ','جمع الأشياء وحرّكها معًا','mixed','🥄','خلط أبي الألوانَ.'],
+  spoon:['المِلْعَقَةُ','أداة نأكل بها الحساء','spoon','🥄','آكل الأرزّ بالملعقة.'],
+  oven:['الفُرْنُ','جهاز حارّ نخبز فيه الطعام','oven','🔥','الكعكةُ في الفرن.'],
+  halfhour:['نِصْفُ ساعَةٍ','ثلاثون دقيقة','half an hour','🕧','انتظرتُ نصفَ ساعةٍ.'],
+  smell:['رائِحَةٌ','ما نشمّه بالأنف','smell','👃','رائحةُ الوردةِ طيّبةٌ.'],
+  decorated:['زَيَّنَ','جعله جميلًا بأشياء ملوّنة','decorated','✨','زيّنّا الفصلَ بالبالونات.'],
+  strawberry:['الفَراوِلَةُ','فاكهة صغيرة حمراء حلوة','strawberry','🍓','الفراولةُ حمراءُ.'],
+  shouted:['صاحَ','قال بصوت عالٍ','shouted','📢','صاح الأطفالُ: هيّا!'],
+  smiled:['ابْتَسَمَ','ظهرت على وجهه بسمة','smiled','😊','ابتسمتِ المعلّمةُ لي.']
+ },
+ q:[['لِمَن صُنعت الكعكة؟',['لأبي','لليلى','للجار'],0],
+    ['ماذا أحضر سامي؟',['الدقيق','البيض','السكّر'],1],
+    ['بماذا زيّن الطفلان الكعكة؟',['بالشوكولاتة والفراولة','بالموز','بالعنب'],0]],
+ gr:[['«غَسَلَ» فعل:',['ماضٍ','مضارع','أمر'],0],
+     ['«أُحِبُّ» فعل:',['مضارع','ماضٍ','أمر'],0],
+     ['«اغْسِلْ» فعل:',['أمر','ماضٍ','مضارع'],0],
+     ['«وَضَعَتْ» فعل:',['ماضٍ','مضارع','أمر'],0],
+     ['«تَصْنَعُ» فعل:',['مضارع','أمر','ماضٍ'],0]],
+ build:['وَضَعَتْ','أُمّي','الكَعْكَةَ','في الفُرْنِ']
+},
+{
+ t:'رِحْلَةٌ إلى البَحْرِ', e:'🏖️', skill:'أسلوب النداء (يا)',
+ rule:'نستعمل <b class="m">يا</b> لننادي شخصًا: <b class="m">يا</b> سامي — <b class="m">يا</b> أَوْلادُ. والكلمة بعد «يا» اسمها <b class="f">المُنادى</b>. ننادي الولد: لا تَحْزَنْ، والبنت: لا تَحْزَني، والجماعة: لا تَحْزَنوا.',
+ ruleEn:'يا = to call someone: يا سامي (Hey Sami!). Boy: لا تحزنْ — Girl: لا تحزني — Group: لا تحزنوا.',
+ text:`في يَوْمِ الجُمُعَةِ، ذَهَبَتِ {العائِلَةُ|family} إلى البَحْرِ.
+كانَ الماءُ أَزْرَقَ {صافِيًا|clear}، وَ{الرَّمْلُ|sand} {ناعِمًا|soft} وَ{دافِئًا|warm}.
+بَنى سامي {قَلْعَةً|castle} كَبيرَةً مِنَ الرَّمْلِ، وَجَمَعَتْ لَيْلى {أَصْدافًا|shells} {مُلَوَّنَةً|colorful}.
+{نادى|called} أَبي: «يا أَوْلادُ، لا {تَبْتَعِدوا|faraway} عَنِ {الشّاطِئِ|beach}!»
+فَجْأَةً، جاءَتْ {مَوْجَةٌ|wave} عالِيَةٌ، وَ{هَدَمَتِ|destroyed} القَلْعَةَ!
+{حَزِنَ|sad} سامي، فَقالَتْ لَيْلى: «يا أَخي، لا تَحْزَنْ، سَأُساعِدُكَ.»
+بَنى الأَخَوانِ قَلْعَةً جَديدَةً بَعيدَةً عَنِ الماءِ، وَزَيَّناها بِالأَصْدافِ.
+قالَتْ أُمّي: «يا سامي، يا لَيْلى، قَلْعَتُكُما رائِعَةٌ!»
+وَفي المَساءِ، شاهَدَتِ العائِلَةُ الشَّمْسَ وَهِيَ {تَغيبُ|sets} في البَحْرِ.`,
+ g:{
+  family:['العائِلَةُ','الأب والأم والإخوة','family','👨‍👩‍👧‍👦','عائلتي صغيرةٌ وسعيدةٌ.'],
+  clear:['صافٍ','نظيف، نرى ما تحته','clear','💧','الماءُ صافٍ.'],
+  sand:['الرَّمْلُ','حبّات صغيرة صفراء على الشاطئ وفي الصحراء','sand','🏖️','لعبتُ بالرمل.'],
+  soft:['ناعِمٌ','ليس خشنًا، لطيف عند اللمس','soft / smooth','🪶','شعرُ القطّةِ ناعمٌ.'],
+  warm:['دافِئٌ','حارّ قليلًا، ليس باردًا','warm','♨️','الحليبُ دافئٌ.'],
+  castle:['قَلْعَةٌ','بيت كبير قويّ له أبراج','castle','🏰','بنيتُ قلعةً من الرمل.'],
+  shells:['أَصْدافٌ','بيوت صغيرة صلبة لحيوانات البحر','seashells','🐚','جمعتُ أصدافًا من الشاطئ.'],
+  colorful:['مُلَوَّنَةٌ','فيها ألوان كثيرة','colourful','🌈','عندي أقلامٌ ملوّنةٌ.'],
+  called:['نادى','قال اسمه بصوت عالٍ ليأتي','called','📣','نادى أبي: يا سامي!'],
+  faraway:['تَبْتَعِدوا','تذهبوا بعيدًا','go far away','↔️','لا تبتعدوا عن البيت.'],
+  beach:['الشّاطِئُ','الأرض التي بجانب البحر','beach','🏝️','نلعب على الشاطئ.'],
+  wave:['مَوْجَةٌ','ماء يرتفع ويتحرّك في البحر','wave','🌊','جاءت موجةٌ كبيرةٌ.'],
+  destroyed:['هَدَمَتْ','كسرت البناء وأسقطته','knocked down','💥','هدمتِ الريحُ الخيمة.'],
+  sad:['حَزِنَ','صار غير سعيد','became sad','😢','حزن الولدُ لأنّ لعبته انكسرت.'],
+  sets:['تَغيبُ','تنزل وتختفي في المساء','sets (sun)','🌅','تغيبُ الشمسُ في المساء.']
+ },
+ q:[['ماذا جمعت ليلى؟',['أصدافًا','سمكًا','رملًا'],0],
+    ['ماذا هدم القلعة؟',['الريح','موجة عالية','سامي'],1],
+    ['أين بنى الأخوان القلعة الجديدة؟',['في الماء','بعيدًا عن الماء','في البيت'],1]],
+ gr:[['…… أَوْلادُ، تَعالَوْا!',['يا','في','هذا'],0],
+     ['في جملة «يا أَخي، لا تَحْزَنْ» المُنادى هو:',['أَخي','لا','تَحْزَنْ'],0],
+     ['«لا تَحْزَنْ» نقولها لـ:',['يا سامي','يا لَيْلى'],0],
+     ['«لا تَحْزَني» نقولها لـ:',['يا لَيْلى','يا سامي'],0],
+     ['«لا تَبْتَعِدوا» نقولها لـ:',['يا أَوْلادُ','يا سامي'],0]],
+ build:['يا','أَخي','لا تَحْزَنْ']
+},
+{
+ t:'يَوْمٌ مُمْطِرٌ', e:'🌧️', skill:'مؤنّث بلا علامة: الشمس، الأرض، السماء، الريح، اليد',
+ rule:'انتبه! بعض الكلمات <b class="f">مؤنّثة</b> وليس فيها (ة): <b class="f">الشَّمْسُ، الأَرْضُ، السَّماءُ، الرّيحُ، اليَدُ، العَيْنُ</b>. نقول: الشَّمْسُ ساطِعَ<b class="f">ةٌ</b>.',
+ ruleEn:'Some words are feminine with NO sign: الشمس، الأرض، السماء، الريح، اليد. We memorise them!',
+ text:`{اسْتَيْقَظَ|woke} سامي، وَنَظَرَ مِنَ {النّافِذَةِ|window}. كانَتِ السَّماءُ {رَمادِيَّةً|grey}، وَ{الرّيحُ|wind} قَوِيَّةً.
+بَدَأَ {المَطَرُ|rain} يَنْزِلُ {بِغَزارَةٍ|heavily}. قالَ سامي بِحُزْنٍ: «لَنْ نَلْعَبَ في الحَديقَةِ اليَوْمَ.»
+قالَتْ {جَدَّتي|grandma}: «المَطَرُ {خَيْرٌ|blessing} يا سامي. الأَرْضُ {عَطْشى|thirsty}، وَالأَشْجارُ تَشْرَبُ الآنَ.»
+لَبِسَ سامي {مِعْطَفَهُ|coat} الأَصْفَرَ وَ{حِذاءَهُ|boots} الطَّويلَ، وَوَقَفَ مَعَ جَدَّتِهِ عِنْدَ البابِ.
+{مَدَّ|stretched} يَدَهُ، فَأَصْبَحَتْ يَدُهُ {مُبْتَلَّةً|wet}. ضَحِكَ سامي.
+بَعْدَ ساعَةٍ، تَوَقَّفَ المَطَرُ، وَظَهَرَتِ الشَّمْسُ {ساطِعَةً|bright}.
+وَفي السَّماءِ ظَهَرَ {قَوْسُ قُزَحٍ|rainbow} بِأَلْوانٍ كَثيرَةٍ: أَحْمَرَ وَ{بُرْتُقالِيٍّ|orangec} وَأَصْفَرَ وَأَخْضَرَ وَأَزْرَقَ وَ{بَنَفْسَجِيٍّ|purple}.
+قالَ سامي: «أَنا الآنَ أُحِبُّ الأَيّامَ {المُمْطِرَةَ|rainy}!»`,
+ g:{
+  woke:['اسْتَيْقَظَ','صحا من النوم','woke up','⏰','استيقظتُ في السابعة.'],
+  window:['النّافِذَةُ','فتحة في الجدار فيها زجاج','window','🪟','افتحِ النافذةَ.'],
+  grey:['رَمادِيَّةٌ / رَمادِيٌّ','لون بين الأبيض والأسود، لون الغيوم','grey','🩶','سماءٌ رماديّةٌ — قميصٌ رماديٌّ'],
+  wind:['الرّيحُ','هواء يتحرّك بقوّة (مؤنّثة!)','wind','🌬️','الريحُ قويّةٌ اليوم.'],
+  rain:['المَطَرُ','ماء ينزل من الغيوم','rain','🌧️','نزل المطرُ في الليل.'],
+  heavily:['بِغَزارَةٍ','بكميّة كبيرة','heavily','💦','نزل المطرُ بغزارةٍ.'],
+  grandma:['جَدَّتي','أمّ أبي أو أمّ أمّي','my grandma','👵','جدّتي تحكي لي القصص.'],
+  blessing:['خَيْرٌ','شيء جميل ومفيد','a good thing / blessing','🌱','المطرُ خيرٌ للأرض.'],
+  thirsty:['عَطْشى','تحتاج إلى الماء','thirsty','🥵','الزهورُ عطشى.'],
+  coat:['مِعْطَفٌ','ثوب ثقيل نلبسه فوق الملابس في البرد','coat / raincoat','🧥','لبستُ معطفي.'],
+  boots:['حِذاءٌ','نلبسه في القدمين','shoes / boots','👢','حذائي جديدٌ.'],
+  stretched:['مَدَّ','أخرج يده إلى الأمام','stretched out','🖐️','مدّ يده ليسلّم عليّ.'],
+  wet:['مُبْتَلَّةٌ','عليها ماء، عكس جافّة','wet','💧','يدي مبتلّةٌ.'],
+  bright:['ساطِعَةٌ','قويّة الضوء','bright / shining','☀️','الشمسُ ساطعةٌ.'],
+  rainbow:['قَوْسُ قُزَحٍ','ألوان في السماء بعد المطر','rainbow','🌈','رأيتُ قوسَ قزحٍ.'],
+  orangec:['بُرْتُقالِيٌّ / بُرْتُقالِيَّةٌ','لون البرتقال','orange (colour)','🟠','قميصٌ برتقاليٌّ — كرةٌ برتقاليّةٌ'],
+  purple:['بَنَفْسَجِيٌّ / بَنَفْسَجِيَّةٌ','لون العنب البنفسجي','purple','🟣','حقيبةٌ بنفسجيّةٌ.'],
+  rainy:['المُمْطِرَةُ','التي ينزل فيها المطر','rainy','☔','أحبّ الأيامَ الممطرةَ.']
+ },
+ q:[['كيف كانت السماء في الصباح؟',['زرقاء','رمادية','صفراء'],1],
+    ['ماذا لبس سامي؟',['معطفًا أصفر','قميصًا أحمر','قبّعة'],0],
+    ['ماذا ظهر في السماء بعد المطر؟',['القمر','قوس قزح','النجوم'],1]],
+ gr:[['الشَّمْسُ ……',['ساطِعَةٌ','ساطِعٌ'],0],
+     ['…… الأَرْضُ',['هذه','هذا'],0],
+     ['يَدي ……',['مُبْتَلَّةٌ','مُبْتَلٌّ'],0],
+     ['الرّيحُ ……',['قَوِيَّةٌ','قَوِيٌّ'],0],
+     ['المَطَرُ …… (انتبه: المطر مذكّر)',['غَزيرٌ','غَزيرَةٌ'],0]],
+ build:['ظَهَرَتِ','الشَّمْسُ','ساطِعَةً']
+},
+{
+ t:'الرّوبوتُ الذَّكِيُّ', e:'🤖', skill:'كتابي / كتابه / كتابها — وتاء المربوطة تصبح (ت)',
+ rule:'بدل my / your / his / her نضيف حرفًا في آخر الكلمة: روبوتُ<b class="m">ي</b> (لي)، روبوتُ<b class="m">كَ</b> (لك)، روبوتُ<b class="m">هُ</b> (له)، روبوتُ<b class="f">ها</b> (لها). و(ة) تصبح (ت): غُرْفَة ← غُرْفَتي.',
+ ruleEn:'my robot = روبوتي, your robot = روبوتك, his = روبوته, her = روبوتها. غرفة + ي = غرفتي.',
+ text:`{أَعْلَنَتِ|announced} المُعَلِّمَةُ عَنْ {مُسابَقَةٍ|contest}: «مَنْ يَصْنَعُ أَجْمَلَ {اخْتِراعٍ|invention}؟»
+{فَكَّرَ|thought} سامي كَثيرًا، ثُمَّ قَرَّرَ أَنْ يَصْنَعَ {روبوتًا|robot}.
+جَمَعَ سامي {عُلَبًا فارِغَةً|cans}، وَ{أَسْلاكًا|wires}، وَ{مِصْباحَيْنِ|lamp} صَغيرَيْنِ.
+ساعَدَهُ أَبوهُ في تَرْكيبِ {البَطّارِيَّةِ|battery}.
+صارَ لِلرّوبوتِ عَيْنانِ {تُضيئانِ|light}، وَيَدانِ تَتَحَرَّكانِ. سَمّاهُ سامي «نَجْم».
+في يَوْمِ المُسابَقَةِ، وَضَعَ سامي روبوتَهُ عَلى {الطّاوِلَةِ|table}. كانَتْ يَداهُ {تَرْتَجِفانِ|shake} مِنَ الخَوْفِ.
+{ضَغَطَ|pressed} عَلى {الزِّرِّ|button}... فَأَضاءَتْ عَيْنا الرّوبوتِ، وَرَفَعَ يَدَهُ، وَقالَ بِصَوْتٍ مُسَجَّلٍ: «مَرْحَبًا!»
+ضَحِكَ الطُّلّابُ، وَصَفَّقوا {بِحَماسٍ|excited}.
+قالَتِ المُعَلِّمَةُ: «اخْتِراعُكَ رائِعٌ يا سامي!»
+{فازَ|won} سامي بِ{الجائِزَةِ|prize} الأولى، وَوَضَعَها في غُرْفَتِهِ بِجانِبِ روبوتِهِ.`,
+ g:{
+  announced:['أَعْلَنَتْ','أخبرت الجميع','announced','📢','أعلنتِ المدرسةُ عن رحلةٍ.'],
+  contest:['مُسابَقَةٌ','تحدٍّ بين أشخاص ليفوز الأفضل','contest / competition','🏆','شاركتُ في مسابقة الرسم.'],
+  invention:['اخْتِراعٌ','شيء جديد يصنعه شخص لأوّل مرّة','invention','💡','الهاتفُ اختراعٌ مهمّ.'],
+  thought:['فَكَّرَ','استعمل عقله','thought','🤔','فكّرتُ في حلّ السؤال.'],
+  robot:['روبوتٌ','آلة تتحرّك وتعمل أعمالًا','robot','🤖','صنعتُ روبوتًا صغيرًا.'],
+  cans:['عُلَبٌ فارِغَةٌ','صناديق صغيرة ليس فيها شيء','empty cans','🥫','جمعتُ علبًا فارغةً.'],
+  wires:['أَسْلاكٌ','خيوط من المعدن تمرّ فيها الكهرباء','wires','🔌','لا تلمسِ الأسلاكَ!'],
+  lamp:['مِصْباحٌ','شيء يعطي الضوء','lamp / light bulb','💡','أطفأتُ المصباحَ.'],
+  battery:['البَطّارِيَّةُ','تعطي الكهرباء للألعاب','battery','🔋','نفدتِ البطّاريةُ.'],
+  light:['تُضيئانِ','تعطيان الضوء','light up','✨','النجومُ تضيءُ في الليل.'],
+  table:['الطّاوِلَةُ','قطعة أثاث نضع عليها الأشياء','table','🪑','الكتابُ على الطاولة.'],
+  shake:['تَرْتَجِفانِ','تتحرّكان من الخوف أو البرد','shake / tremble','😬','ارتجف من البرد.'],
+  pressed:['ضَغَطَ','دفع بإصبعه','pressed','👆','ضغطتُ على الجرس.'],
+  button:['الزِّرُّ','شيء صغير نضغطه فيعمل الجهاز','button','🔘','اضغطِ الزرَّ الأحمرَ.'],
+  excited:['بِحَماسٍ','بفرح وقوّة','excitedly','🔥','لعبنا بحماسٍ.'],
+  won:['فازَ','كان الأوّل وربح','won','🥇','فاز فريقُنا.'],
+  prize:['الجائِزَةُ','هدية يأخذها الفائز','prize / award','🏆','أخذتُ الجائزةَ الأولى.']
+ },
+ q:[['ماذا صنع سامي؟',['سيّارة','روبوتًا','طائرة'],1],
+    ['ما اسم الروبوت؟',['نَجْم','قَمَر','بَطَل'],0],
+    ['لماذا ارتجفت يدا سامي؟',['من البرد','من الخوف','من التعب'],1]],
+ gr:[['my robot =',['روبوتي','روبوتُهُ','روبوتُكَ'],0],
+     ['his room =',['غُرْفَتُهُ','غُرْفَتي','غُرْفَتُها'],0],
+     ['her bag =',['حَقيبَتُها','حَقيبَتُهُ','حَقيبَتي'],0],
+     ['مَدْرَسَة + ي =',['مَدْرَسَتي','مَدْرَسَةي'],0],
+     ['your invention (لسامي) =',['اخْتِراعُكَ','اخْتِراعُها'],0]],
+ build:['اخْتِراعُكَ','رائِعٌ','يا سامي']
+},
+{
+ t:'لَيْلَةٌ في الصَّحْراءِ', e:'🐪', skill:'جمع الأشياء نعامله مثل (هي)',
+ rule:'إذا كان الجمع لأشياء أو حيوانات (ليس لناس) نعامله مثل <b class="f">هي</b>: <b class="f">هذه</b> النُّجومُ لامِعَ<b class="f">ةٌ</b> — الجِمالُ <b class="f">تَ</b>جْلِسُ.',
+ ruleEn:'Plural of things or animals (stars, camels, books) = treat it like a singular "she": النجوم لامعة.',
+ text:`في {عُطْلَةِ|holiday} {الشِّتاءِ|winter}، خَرَجَتِ العائِلَةُ مَعَ {جَدّي|grandpa} إلى {الصَّحْراءِ|desert}.
+{نَصَبَ|setup} أَبي {الخَيْمَةَ|tent}، وَ{أَشْعَلَ|lit} جَدّي النّارَ.
+جَلَسَ الجَميعُ {حَوْلَ|around} النّارِ. كانَتِ {الرِّمالُ|sands} ذَهَبِيَّةً، وَ{الجِمالُ|camels} تَجْلِسُ {بِهُدوءٍ|quietly} قَريبًا مِنْهُمْ.
+عِنْدَما جاءَ اللَّيْلُ، رَفَعَ سامي رَأْسَهُ إلى السَّماءِ وَصاحَ: «ما أَكْثَرَ {النُّجومَ|stars}!»
+كانَتِ النُّجومُ {لامِعَةً|shiny}، كَأَنَّها حَبّاتُ {لُؤْلُؤٍ|pearl}.
+قالَ جَدّي: «في {الماضي|past}، كانَ النّاسُ يَعْرِفونَ {الطَّريقَ|way} بِالنُّجومِ.»
+سَأَلَتْ لَيْلى: «كَيْفَ يا جَدّي؟»
+{أَشارَ|pointed} جَدّي إلى نَجْمٍ ساطِعٍ وَقالَ: «هذا نَجْمٌ لا يَتَحَرَّكُ. إذا نَظَرْتِ إلَيْهِ عَرَفْتِ جِهَةَ {الشَّمالِ|north}.»
+شَرِبَ الجَميعُ الحَليبَ الدّافِئَ، وَسَمِعوا {حِكاياتِ|tales} جَدّي.
+نامَ سامي في الخَيْمَةِ، وَ{حَلُمَ|dreamed} أَنَّهُ {يُسافِرُ|travels} بَيْنَ النُّجومِ.`,
+ g:{
+  holiday:['عُطْلَةٌ','أيّام لا نذهب فيها إلى المدرسة','holiday','🏖️','سافرنا في العطلة.'],
+  winter:['الشِّتاءُ','الفصل البارد الذي ينزل فيه المطر','winter','❄️','الجوّ باردٌ في الشتاء.'],
+  grandpa:['جَدّي','أبو أبي أو أبو أمّي','my grandpa','👴','جدّي يحبّ القهوة.'],
+  desert:['الصَّحْراءُ','أرض واسعة فيها رمال كثيرة','desert','🏜️','في الصحراء جمالٌ كثيرة.'],
+  setup:['نَصَبَ','رفع الخيمة وثبّتها','set up','⛺','نصب الرجالُ الخيمة.'],
+  tent:['الخَيْمَةُ','بيت من القماش نسكنه في الرحلات','tent','⛺','نمنا في الخيمة.'],
+  lit:['أَشْعَلَ','بدأ النار','lit (a fire)','🔥','أشعل أبي الشمعة.'],
+  around:['حَوْلَ','في كلّ الجهات من الشيء','around','🔄','جلسنا حولَ الطاولة.'],
+  sands:['الرِّمالُ','جمع رمل','sands','🏜️','الرمالُ ذهبيّةٌ.'],
+  camels:['الجِمالُ','جمع جَمَل، حيوان الصحراء','camels','🐪','الجمالُ تشربُ الماء.'],
+  quietly:['بِهُدوءٍ','دون صوت عالٍ','quietly / calmly','🤫','قرأتُ بهدوءٍ.'],
+  stars:['النُّجومُ','نقاط لامعة في السماء ليلًا','stars','⭐','النجومُ لامعةٌ.'],
+  shiny:['لامِعَةٌ','تعطي ضوءًا جميلًا','shiny','✨','ساعتي لامعةٌ.'],
+  pearl:['لُؤْلُؤٌ','حبّات بيضاء لامعة من البحر','pearl','🦪','عقدُ أمّي من اللؤلؤ.'],
+  past:['الماضي','الزمن القديم، قبل الآن','the past','📜','في الماضي لم يكن هاتف.'],
+  way:['الطَّريقُ','المكان الذي نمشي فيه لنصل','the way / road','🛤️','الطريقُ إلى المدرسة قصير.'],
+  pointed:['أَشارَ','مدّ إصبعه نحو شيء','pointed','👉','أشار المعلّم إلى السبّورة.'],
+  north:['الشَّمالُ','جهة من الجهات الأربع','north','🧭','البوصلةُ تشير إلى الشمال.'],
+  tales:['حِكاياتٌ','قصص تُروى','stories / tales','📖','أحبّ حكايات جدّتي.'],
+  dreamed:['حَلُمَ','رأى صورًا وهو نائم','dreamed','💭','حلمتُ أنّي أطير.'],
+  travels:['يُسافِرُ','يذهب إلى مكان بعيد','travels','✈️','يسافرُ أبي بالطائرة.']
+ },
+ q:[['إلى أين خرجت العائلة؟',['إلى البحر','إلى الصحراء','إلى الجبل'],1],
+    ['بماذا شُبّهت النجوم؟',['بحبّات اللؤلؤ','بحبّات الرمل','بالمصابيح'],0],
+    ['كيف كان الناس يعرفون الطريق في الماضي؟',['بالنجوم','بالخريطة','بالهاتف'],0]],
+ gr:[['النُّجومُ ……',['لامِعَةٌ','لامِعٌ'],0],
+     ['الجِمالُ …… بِهُدوءٍ.',['تَجْلِسُ','يَجْلِسُ'],0],
+     ['…… الرِّمالُ ذَهَبِيَّةٌ.',['هذه','هذا'],0],
+     ['الأَقْلامُ ……',['مُلَوَّنَةٌ','مُلَوَّنٌ'],0],
+     ['الكُتُبُ ……',['جَديدَةٌ','جَديدٌ'],0]],
+ build:['النُّجومُ','لامِعَةٌ','في السَّماءِ']
+},
+{
+ t:'بَطَلُ المَكْتَبَةِ', e:'📚', skill:'حروف متشابهة: ح/هـ — ق/ك — ص/س — ع/أ — ض/د',
+ rule:'بعض الحروف العربية غير موجودة في الإنجليزية فنخلط بينها. اقرأ بصوت عالٍ ولاحظ: <b class="m">ق</b>لب / <b class="f">ك</b>لب — <b class="m">ص</b>يف / <b class="f">س</b>يف — <b class="m">ع</b>ين / <b class="f">أ</b>ين — <b class="m">ح</b>ليب / <b class="f">هـ</b>دية.',
+ ruleEn:'Some Arabic letters do not exist in English. Say them aloud: قلب (heart) / كلب (dog).',
+ text:`{أَعْلَنَتِ|announced} المَدْرَسَةُ عَنْ «{تَحَدّي|challenge} القِراءَةِ»: مَنْ يَقْرَأُ عَشْرَ قِصَصٍ في {شَهْرٍ|month} يَفوزُ بِ{لَقَبِ|title} «بَطَلِ {المَكْتَبَةِ|library}».
+قالَ سامي في نَفْسِهِ: «القِراءَةُ بِالعَرَبِيَّةِ {صَعْبَةٌ|hard} عَلَيَّ... لكِنّي {سَأُحاوِلُ|try}!»
+ذَهَبَ سامي إلى المَكْتَبَةِ، فَ{اسْتَقْبَلَتْهُ|welcomed} {أَمينَةُ المَكْتَبَةِ|librarian} بِ{ابْتِسامَةٍ|smile}، وَأَعْطَتْهُ قِصَّةً قَصيرَةً.
+في البِدايَةِ، كانَ سامي يَقْرَأُ {بِبُطْءٍ|slowly}، وَيَسْأَلُ عَنْ {مَعْنى|meaning} كَلِماتٍ كَثيرَةٍ.
+كانَ يَكْتُبُ كُلَّ كَلِمَةٍ جَديدَةٍ في {دَفْتَرٍ|notebook} صَغيرٍ.
+وَكُلَّ يَوْمٍ، كانَ يَقْرَأُ {أَسْرَعَ|faster} مِنَ اليَوْمِ الَّذي قَبْلَهُ.
+بَعْدَ {أُسْبوعَيْنِ|twoweeks}، صارَ دَفْتَرُهُ مَليئًا بِالكَلِماتِ، وَصارَتِ القِراءَةُ {مُمْتِعَةً|fun}.
+في آخِرِ الشَّهْرِ، كانَ سامي قَدْ قَرَأَ اثْنَتَيْ عَشْرَةَ قِصَّةً!
+وَقَفَ سامي عَلى {المَسْرَحِ|stage}، وَحَمَلَ {شَهادَةَ|certificate} «بَطَلِ المَكْتَبَةِ».
+قالَ سامي: «{السِّرُّ|secret} بَسيطٌ: اقْرَأْ قَليلًا كُلَّ يَوْمٍ، وَ{لا تَسْتَسْلِمْ|giveup} أَبَدًا!»`,
+ g:{
+  announced:['أَعْلَنَتْ','أخبرت الجميع','announced','📢','أعلنتِ المدرسةُ عن رحلةٍ.'],
+  challenge:['تَحَدّي','مهمّة صعبة نحاول أن ننجح فيها','challenge','🎯','أحبّ تحدّي القراءة!'],
+  month:['شَهْرٌ','ثلاثون يومًا تقريبًا','month','📅','في السنة اثنا عشر شهرًا.'],
+  title:['لَقَبٌ','اسم يُعطى للفائز','title','🏅','أخذ لقبَ البطل.'],
+  library:['المَكْتَبَةُ','مكان فيه كتب كثيرة نقرؤها','library','📚','أستعيرُ القصصَ من المكتبة.'],
+  hard:['صَعْبَةٌ','ليست سهلة','difficult','😓','المسألةُ صعبةٌ قليلًا.'],
+  try:['سَأُحاوِلُ','سأعمل جهدي لأنجح','I will try','💪','سأحاولُ مرّةً أخرى.'],
+  welcomed:['اسْتَقْبَلَتْهُ','رحّبت به عندما جاء','welcomed him','👋','استقبلتنا جدّتي بفرح.'],
+  librarian:['أَمينَةُ المَكْتَبَةِ','المرأة المسؤولة عن الكتب في المكتبة','librarian','👩‍🏫','ساعدتني أمينةُ المكتبة.'],
+  smile:['ابْتِسامَةٌ','بسمة على الوجه','smile','😊','ابتسامتُك جميلةٌ.'],
+  slowly:['بِبُطْءٍ','ليس بسرعة','slowly','🐢','تمشي السلحفاة ببطءٍ.'],
+  meaning:['مَعْنى','ماذا تعني الكلمة','meaning','❓','ما معنى هذه الكلمة؟'],
+  notebook:['دَفْتَرٌ','أوراق نكتب فيها','notebook','📓','كتبتُ الدرسَ في دفتري.'],
+  faster:['أَسْرَعَ','بسرعة أكثر','faster','⚡','أنا أقرأ أسرعَ الآن!'],
+  twoweeks:['أُسْبوعانِ','أربعة عشر يومًا','two weeks','🗓️','العطلةُ أسبوعان.'],
+  fun:['مُمْتِعَةٌ','نحبّها ونفرح بها','fun / enjoyable','🤩','الرحلةُ ممتعةٌ.'],
+  stage:['المَسْرَحُ','مكان مرتفع يقف عليه الناس أمام الجمهور','stage','🎭','وقفتُ على المسرح.'],
+  certificate:['شَهادَةٌ','ورقة تقول إنّك نجحت أو فزت','certificate','📜','أخذتُ شهادةَ تقدير.'],
+  secret:['السِّرُّ','شيء لا يعرفه الناس','the secret','🤫','سأخبرك بسرٍّ!'],
+  giveup:['لا تَسْتَسْلِمْ','لا تتوقّف عن المحاولة','don\'t give up','💪','لا تستسلمْ يا بطل!']
+ },
+ q:[['ما اسم التحدّي في المدرسة؟',['تحدّي القراءة','تحدّي الجري','تحدّي الرسم'],0],
+    ['أين كان سامي يكتب الكلمات الجديدة؟',['في دفتر صغير','على الجدار','في الهاتف'],0],
+    ['كم قصّة قرأ سامي في الشهر؟',['عشر قصص','اثنتي عشرة قصّة','خمس قصص'],1]],
+ gr:[['🥛 …ليب',['ح','هـ'],0],
+     ['❤️ …لب',['ق','ك'],0],
+     ['☀️ …يف (summer)',['ص','س'],0],
+     ['👁️ …ين',['ع','أ'],0],
+     ['🐸 …فدع',['ض','د'],0]],
+ build:['اقْرَأْ','قَليلًا','كُلَّ يَوْمٍ']
+}
+];
+
+</script>
+<script>
+// ===== الإعداد =====
+const SB_URL='https://bxrrepjnoreacoqwuion.supabase.co';
+const SB_KEY='sb_publishable_08lRa2WBkd1FfiWVIisMWA_sgdy5SMr';
+const KEY='qisas_challenge_v1';
+const LEVELS=[[0,'🌱 قارئ مبتدئ'],[60,'📘 قارئ صغير'],[150,'🚀 قارئ نشيط'],[280,'⭐ نجم القراءة'],[420,'🏆 بطل المكتبة']];
+const BADGES=[
+ ['first','📖','أوّل قصّة',s=>done(0)],
+ ['noor','🪜','صعدت سُلَّم القراءة ٥ مرّات',s=>Object.values(s.st).filter(x=>x.noor).length>=5],
+ ['fast','⚡','قرأت أسرع من المرّة الأولى',s=>Object.values(s.st).some(x=>x.beat)],
+ ['nota','🧠','قرأت بلا تشكيل',s=>Object.values(s.st).some(x=>x.nota)],
+ ['words','🔎','تعلّمت ٢٠ كلمة',s=>s.learned>=20],
+ ['perfect','💯','كلّ الإجابات صحيحة في قصّة',s=>Object.values(s.st).some(x=>x.perfect)],
+ ['five','🖐️','خمس قصص',s=>countDone()>=5],
+ ['all','🏆','كلّ القصص العشر',s=>countDone()>=10]
+];
+let S=load();
+function load(){try{return Object.assign({name:'أحمد',pts:0,st:{},learned:0,q:[],days:[]},JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return{name:'أحمد',pts:0,st:{},learned:0,q:[],days:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const $=s=>document.querySelector(s);
+const N=()=>S.name||'أحمد';
+const CHEER=()=>[`✅ صحيح يا ${N()}!`,`🌟 ممتاز يا ${N()}!`,`👏 أحسنت يا ${N()}!`,`💪 رائع يا ${N()}! استمرّ!`,`🔥 أنت بطل يا ${N()}!`];
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const NOTASH=s=>s.replace(/[ً-ْٰ]/g,'');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const st=i=>S.st[i]||(S.st[i]={});
+function stars(i){const x=S.st[i]||{};return (x.read?1:0)+(x.s2?1:0)+(x.s3?1:0)}
+function done(i){return stars(i)>=2}
+function countDone(){return STORIES.filter((_,i)=>done(i)).length}
+function unlocked(i){return i===0||done(i-1)}
+function level(){let l=LEVELS[0],n=null;for(let k=0;k<LEVELS.length;k++){if(S.pts>=LEVELS[k][0]){l=LEVELS[k];n=LEVELS[k+1]||null}}return{l,n}}
+function words(i){return STORIES[i].text.replace(/\{([^|}]+)\|[^}]+\}/g,'$1').split(/\s+/).filter(w=>/[؀-ۿ]/.test(w)).length}
+function targetSec(i){const wpm=28+i*3;return Math.round(words(i)/wpm*60)}
+function addPts(n,el){S.pts+=n;save();addPtsUI();if(el)burst(el,'⭐',4)}
+function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function markDay(){const t=today();if(!S.days.includes(t)){S.days.push(t);save()}}
+function streak(){let n=0,d=new Date();for(;;){const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(S.days.includes(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
+
+// ===== الأصوات والاحتفال =====
+let AC;function beep(f,t=0.12,type='sine',v=0.15){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+t);o.stop(AC.currentTime+t)}catch(e){}}
+const sOK=()=>{beep(660);setTimeout(()=>beep(880),110)},sNO=()=>beep(180,.25,'square',.08),sWIN=()=>[523,659,784,1046].forEach((f,k)=>setTimeout(()=>beep(f,.18),k*120));
+function addPtsUI(){const p=document.querySelector('.shead .pill');if(p)p.textContent='⭐ '+AR(S.pts)}
+function burst(el,ch='🎉',n=14){const r=el&&el.getBoundingClientRect?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0};for(let k=0;k<n;k++){const s=document.createElement('div');s.className='fx';s.textContent=[ch,'⭐','✨','🎈'][k%4];s.style.left=(r.left+r.width/2+(Math.random()*240-120))+'px';s.style.top=(r.top+(Math.random()*40))+'px';s.style.animationDuration=(1+Math.random())+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2200)}}
+// النطق: ملف صوتي مسجّل من مجلد audio إن وُجد، وإلّا الصوت الآلي. والنصّ يُكتب على الشاشة أثناء قراءته.
+const AUDIO={"عِنْدَ سامي عُلْبَةُ أَلْوانٍ جَديدَةٌ. فيها قَلَمٌ أَحْمَرُ، وَقَلَمٌ أَزْرَقُ، وَقَلَمٌ أَخْضَرُ، وَقَلَمٌ أَصْفَرُ.": "s01-001.mp3", "رَسَمَ سامي تُفّاحَةً حَمْراءَ، وَسَماءً زَرْقاءَ، وَشَجَرَةً خَضْراءَ، وَشَمْسًا صَفْراءَ.": "s01-002.mp3", "جاءَتْ أُخْتُهُ لَيْلى وَقالَتْ: «هذِهِ رَسْمَةٌ جَميلَةٌ يا سامي!»": "s01-003.mp3", "قالَ سامي: «هذا القَلَمُ الأَحْمَرُ هَدِيَّةٌ لَكِ يا لَيْلى.»": "s01-004.mp3", "فَرِحَتْ لَيْلى، وَرَسَمَتْ وَرْدَةً حَمْراءَ.": "s01-005.mp3", "سَماءٌ": "s01-006.mp3", "شَجَرَةٌ": "s01-007.mp3", "رَسْمَةٌ": "s01-008.mp3", "هَدِيَّةٌ": "s01-009.mp3", "وَقَلَمٌ أَزْرَقُ": "s01-010.mp3", "وَشَمْسًا صَفْراءَ": "s01-011.mp3", "رَسَمَ سامي": "s01-012.mp3", "فيها قَلَمٌ أَحْمَرُ": "s01-013.mp3", "رَسَمَ سامي تُفّاحَةً": "s01-014.mp3", "عِنْدَ سامي عُلْبَةُ أَلْوانٍ جَديدَةٌ": "s01-015.mp3", "فيها قَلَمٌ أَحْمَرُ، وَقَلَمٌ أَزْرَقُ، وَقَلَمٌ أَخْضَرُ، وَقَلَمٌ أَصْفَرُ": "s01-016.mp3", "هذِهِ وَرْدَةٌ حَمْراءُ": "s01-017.mp3", "عُلْبَةُ أَلْوانٍ": "s01-018.mp3", "عندي علبة ألوان فيها عشرة أقلام.": "s01-019.mp3", "قَلَمٌ": "s01-020.mp3", "هذا قلمٌ جديد.": "s01-021.mp3", "أَحْمَرُ / حَمْراءُ": "s01-022.mp3", "قلمٌ أحمرُ — تفّاحةٌ حمراءُ": "s01-023.mp3", "أَزْرَقُ / زَرْقاءُ": "s01-024.mp3", "قلمٌ أزرقُ — سماءٌ زرقاءُ": "s01-025.mp3", "أَخْضَرُ / خَضْراءُ": "s01-026.mp3", "قلمٌ أخضرُ — شجرةٌ خضراءُ": "s01-027.mp3", "أَصْفَرُ / صَفْراءُ": "s01-028.mp3", "موزٌ أصفرُ — شمسٌ صفراءُ": "s01-029.mp3", "رَسَمَ": "s01-030.mp3", "رسم أخي بيتًا كبيرًا.": "s01-031.mp3", "السماءُ زرقاءُ اليوم.": "s01-032.mp3", "في حديقتنا شجرةٌ عالية.": "s01-033.mp3", "شَمْسٌ": "s01-034.mp3", "الشمسُ ساطعةٌ في الصباح.": "s01-035.mp3", "أُخْتٌ": "s01-036.mp3", "أختي تحبّ الرسم.": "s01-037.mp3", "هذِهِ": "s01-038.mp3", "هذه وردةٌ — هذه سيّارةٌ": "s01-039.mp3", "هذا": "s01-040.mp3", "هذا قلمٌ — هذا بابٌ": "s01-041.mp3", "علّقتُ رسمتي على الجدار.": "s01-042.mp3", "أعطتني جدّتي هديةً جميلة.": "s01-043.mp3", "فَرِحَتْ": "s01-044.mp3", "فرحت أمي بالهدية.": "s01-045.mp3", "وَرْدَةٌ": "s01-046.mp3", "في الحديقة وردةٌ حمراءُ.": "s01-047.mp3", "أَحْمَرُ": "s01-048.mp3", "أَزْرَقُ": "s01-049.mp3", "أَخْضَرُ": "s01-050.mp3", "أَصْفَرُ": "s01-051.mp3", "حَمْراءَ": "s01-052.mp3", "سَماءً": "s01-053.mp3", "زَرْقاءَ": "s01-054.mp3", "شَجَرَةً": "s01-055.mp3", "خَضْراءَ": "s01-056.mp3", "شَمْسًا": "s01-057.mp3", "صَفْراءَ": "s01-058.mp3", "أُخْتُهُ": "s01-059.mp3", "وَرْدَةً": "s01-060.mp3", "عِنْدَ": "s01-061.mp3", "سامي": "s01-062.mp3", "عُلْبَةُ": "s01-063.mp3", "أَلْوانٍ": "s01-064.mp3", "جَديدَةٌ": "s01-065.mp3", "فيها": "s01-066.mp3", "وَقَلَمٌ": "s01-067.mp3", "تُفّاحَةً": "s01-068.mp3", "وَسَماءً": "s01-069.mp3", "وَشَجَرَةً": "s01-070.mp3", "وَشَمْسًا": "s01-071.mp3", "جاءَتْ": "s01-072.mp3", "لَيْلى": "s01-073.mp3", "وَقالَتْ": "s01-074.mp3", "جَميلَةٌ": "s01-075.mp3", "يا": "s01-076.mp3", "قالَ": "s01-077.mp3", "القَلَمُ": "s01-078.mp3", "الأَحْمَرُ": "s01-079.mp3", "لَكِ": "s01-080.mp3", "وَرَسَمَتْ": "s01-081.mp3", "ذَهَبَ سامي مَعَ أُمِّهِ إلى السّوقِ. السّوقُ كَبيرٌ وَمَليءٌ بِالنّاسِ.": "s02-001.mp3", "رَأى سامي مَوْزًا أَصْفَرَ، وَبُرْتُقالًا كَبيرًا، وَعِنَبًا أَخْضَرَ.": "s02-002.mp3", "قالَتْ أُمُّهُ: «اخْتَرْ فاكِهَةً تُحِبُّها.»": "s02-003.mp3", "اخْتارَ سامي بِطّيخَةً كَبيرَةً. كانَتِ البِطّيخَةُ ثَقيلَةً جِدًّا!": "s02-004.mp3", "حَمَلَها سامي بِيَدَيْهِ، وَمَشى بِبُطْءٍ.": "s02-005.mp3", "قالَ البائِعُ: «أَنْتَ وَلَدٌ قَوِيٌّ!»": "s02-006.mp3", "ضَحِكَ سامي، وَقالَ: «وَهِيَ بِطّيخَةٌ لَذيذَةٌ!»": "s02-007.mp3", "بُرْتُقالٌ": "s02-008.mp3", "البائِعُ": "s02-009.mp3", "السّوقُ": "s02-010.mp3", "فاكِهَةٌ": "s02-011.mp3", "وَبُرْتُقالًا كَبيرًا": "s02-012.mp3", "ضَحِكَ سامي": "s02-013.mp3", "اخْتارَ سامي": "s02-014.mp3", "اخْتَرْ فاكِهَةً تُحِبُّها": "s02-015.mp3", "سامي مَعَ أُمِّهِ": "s02-016.mp3", "ذَهَبَ سامي مَعَ أُمِّهِ إلى السّوقِ": "s02-017.mp3", "السّوقُ كَبيرٌ وَمَليءٌ بِالنّاسِ": "s02-018.mp3", "البِطّيخَةُ ثَقيلَةٌ جِدًّا": "s02-019.mp3", "نشتري الخضار من السوق.": "s02-020.mp3", "مَليءٌ": "s02-021.mp3", "الكوب مليءٌ بالماء.": "s02-022.mp3", "مَوْزٌ": "s02-023.mp3", "أحبّ الموزَ الأصفرَ.": "s02-024.mp3", "شربتُ عصير برتقالٍ.": "s02-025.mp3", "عِنَبٌ": "s02-026.mp3", "العنبُ الأخضرُ لذيذٌ.": "s02-027.mp3", "اخْتَرْ": "s02-028.mp3", "اخترْ قصّةً تحبّها.": "s02-029.mp3", "آكل فاكهةً كلّ يوم.": "s02-030.mp3", "بِطّيخَةٌ": "s02-031.mp3", "البطّيخةُ كبيرةٌ وثقيلةٌ.": "s02-032.mp3", "ثَقيلَةٌ": "s02-033.mp3", "الحقيبةُ ثقيلةٌ اليوم.": "s02-034.mp3", "حَمَلَها": "s02-035.mp3", "حمل أبي الصندوق.": "s02-036.mp3", "بِبُطْءٍ": "s02-037.mp3", "تمشي السلحفاة ببطءٍ.": "s02-038.mp3", "أعطاني البائعُ تفّاحةً.": "s02-039.mp3", "قَوِيٌّ": "s02-040.mp3", "أخي قويٌّ.": "s02-041.mp3", "لَذيذَةٌ": "s02-042.mp3", "الكعكةُ لذيذةٌ.": "s02-043.mp3", "السّوقِ": "s02-044.mp3", "مَوْزًا": "s02-045.mp3", "بُرْتُقالًا": "s02-046.mp3", "عِنَبًا": "s02-047.mp3", "فاكِهَةً": "s02-048.mp3", "بِطّيخَةً": "s02-049.mp3", "ثَقيلَةً": "s02-050.mp3", "ذَهَبَ": "s02-051.mp3", "مَعَ": "s02-052.mp3", "أُمِّهِ": "s02-053.mp3", "إلى": "s02-054.mp3", "كَبيرٌ": "s02-055.mp3", "وَمَليءٌ": "s02-056.mp3", "بِالنّاسِ": "s02-057.mp3", "رَأى": "s02-058.mp3", "أَصْفَرَ": "s02-059.mp3", "وَبُرْتُقالًا": "s02-060.mp3", "كَبيرًا": "s02-061.mp3", "وَعِنَبًا": "s02-062.mp3", "أَخْضَرَ": "s02-063.mp3", "قالَتْ": "s02-064.mp3", "أُمُّهُ": "s02-065.mp3", "تُحِبُّها": "s02-066.mp3", "اخْتارَ": "s02-067.mp3", "كَبيرَةً": "s02-068.mp3", "كانَتِ": "s02-069.mp3", "البِطّيخَةُ": "s02-070.mp3", "جِدًّا": "s02-071.mp3", "بِيَدَيْهِ": "s02-072.mp3", "وَمَشى": "s02-073.mp3", "أَنْتَ": "s02-074.mp3", "وَلَدٌ": "s02-075.mp3", "ضَحِكَ": "s02-076.mp3", "وَقالَ": "s02-077.mp3", "وَهِيَ": "s02-078.mp3", "في الصَّباحِ، سَمِعَتْ لَيْلى صَوْتًا ضَعيفًا: «مِياو... مِياو...»": "s03-001.mp3", "نَظَرَتْ تَحْتَ السَّيّارَةِ، فَوَجَدَتْ قِطَّةً صَغيرَةً بَيْضاءَ.": "s03-002.mp3", "كانَتِ القِطَّةُ خائِفَةً وَجائِعَةً.": "s03-003.mp3", "رَكَضَ سامي إلى المَطْبَخِ، وَأَحْضَرَ صَحْنًا فيهِ حَليبٌ.": "s03-004.mp3", "شَرِبَتِ القِطَّةُ الحَليبَ، ثُمَّ لَعِبَتْ مَعَ لَيْلى.": "s03-005.mp3", "في المَساءِ، جاءَ جارُهُمْ وَقالَ: «هذِهِ قِطَّتي! أَبْحَثُ عَنْها مُنْذُ أَمْسِ.»": "s03-006.mp3", "شَكَرَ الجارُ سامي وَلَيْلى، وَقالَ: «أَنْتُما طِفْلانِ رائِعانِ!»": "s03-007.mp3", "المَطْبَخُ": "s03-008.mp3", "المَساءُ": "s03-009.mp3", "رائِعانِ": "s03-010.mp3", "خائِفَةٌ": "s03-011.mp3", "في الصَّباحِ": "s03-012.mp3", "فَوَجَدَتْ قِطَّةً": "s03-013.mp3", "ثُمَّ لَعِبَتْ": "s03-014.mp3", "نَظَرَتْ تَحْتَ السَّيّارَةِ": "s03-015.mp3", "كانَتِ القِطَّةُ خائِفَةً": "s03-016.mp3", "في الصَّباحِ، سَمِعَتْ لَيْلى صَوْتًا ضَعيفًا: مِياو": "s03-017.mp3", "نَظَرَتْ تَحْتَ السَّيّارَةِ، فَوَجَدَتْ قِطَّةً صَغيرَةً بَيْضاءَ": "s03-018.mp3", "شَرِبَتِ القِطَّةُ الحَليبَ": "s03-019.mp3", "سَمِعَتْ": "s03-020.mp3", "سمعتْ أمي صوت الجرس.": "s03-021.mp3", "صَوْتٌ": "s03-022.mp3", "صوتُ العصفور جميل.": "s03-023.mp3", "ضَعيفٌ": "s03-024.mp3", "كان صوتُ القطّة ضعيفًا.": "s03-025.mp3", "نَظَرَتْ": "s03-026.mp3", "نظرتْ ليلى إلى السماء.": "s03-027.mp3", "تَحْتَ": "s03-028.mp3", "الكرةُ تحتَ الطاولة.": "s03-029.mp3", "وَجَدَتْ": "s03-030.mp3", "وجدتْ أختي قلمها.": "s03-031.mp3", "بَيْضاءُ / أَبْيَضُ": "s03-032.mp3", "قطّةٌ بيضاءُ — قميصٌ أبيضُ": "s03-033.mp3", "كانت القطّةُ خائفةً من الكلب.": "s03-034.mp3", "جائِعَةٌ": "s03-035.mp3", "أنا جائعٌ، أريد الغداء.": "s03-036.mp3", "رَكَضَ": "s03-037.mp3", "ركض الولدُ في الحديقة.": "s03-038.mp3", "أمي في المطبخ.": "s03-039.mp3", "أَحْضَرَ": "s03-040.mp3", "أحضر أبي الخبز.": "s03-041.mp3", "صَحْنٌ": "s03-042.mp3", "وضعتُ الأرزّ في الصحن.": "s03-043.mp3", "حَليبٌ": "s03-044.mp3", "أشرب الحليبَ كلّ صباح.": "s03-045.mp3", "نلعب في المساء.": "s03-046.mp3", "جارٌ": "s03-047.mp3", "جارُنا رجلٌ طيّب.": "s03-048.mp3", "أَبْحَثُ": "s03-049.mp3", "أبحثُ عن حذائي.": "s03-050.mp3", "شَكَرَ": "s03-051.mp3", "شكر الولدُ المعلّمة.": "s03-052.mp3", "أنتما صديقان رائعان.": "s03-053.mp3", "صَوْتًا": "s03-054.mp3", "ضَعيفًا": "s03-055.mp3", "بَيْضاءَ": "s03-056.mp3", "خائِفَةً": "s03-057.mp3", "جائِعَةً": "s03-058.mp3", "المَطْبَخِ": "s03-059.mp3", "صَحْنًا": "s03-060.mp3", "المَساءِ": "s03-061.mp3", "جارُهُمْ": "s03-062.mp3", "في": "s03-063.mp3", "الصَّباحِ": "s03-064.mp3", "مِياو": "s03-065.mp3", "السَّيّارَةِ": "s03-066.mp3", "فَوَجَدَتْ": "s03-067.mp3", "قِطَّةً": "s03-068.mp3", "صَغيرَةً": "s03-069.mp3", "القِطَّةُ": "s03-070.mp3", "وَجائِعَةً": "s03-071.mp3", "وَأَحْضَرَ": "s03-072.mp3", "فيهِ": "s03-073.mp3", "شَرِبَتِ": "s03-074.mp3", "الحَليبَ": "s03-075.mp3", "ثُمَّ": "s03-076.mp3", "لَعِبَتْ": "s03-077.mp3", "جاءَ": "s03-078.mp3", "قِطَّتي": "s03-079.mp3", "عَنْها": "s03-080.mp3", "مُنْذُ": "s03-081.mp3", "أَمْسِ": "s03-082.mp3", "الجارُ": "s03-083.mp3", "وَلَيْلى": "s03-084.mp3", "أَنْتُما": "s03-085.mp3", "طِفْلانِ": "s03-086.mp3", "في يَوْمِ الرِّياضَةِ، وَقَفَ الأَطْفالُ عِنْدَ خَطِّ البِدايَةِ.": "s04-001.mp3", "سامي مُسْتَعِدٌّ. قَلْبُهُ يَدُقُّ بِسُرْعَةٍ.": "s04-002.mp3", "صَفَّرَ المُدَرِّبُ: «واحِد، اثْنانِ، ثَلاثَة... انْطَلِقوا!»": "s04-003.mp3", "رَكَضَ سامي بِقُوَّةٍ. كانَ صَديقُهُ عُمَرُ أَمامَهُ.": "s04-004.mp3", "فَجْأَةً، سَقَطَ عُمَرُ عَلى الأَرْضِ.": "s04-005.mp3", "تَوَقَّفَ سامي، وَساعَدَ صَديقَهُ عَلى الوُقوفِ.": "s04-006.mp3", "وَصَلَ الوَلَدانِ إلى خَطِّ النِّهايَةِ مَعًا، في آخِرِ السِّباقِ.": "s04-007.mp3", "صَفَّقَ الجَميعُ لَهُما، وَقالَ المُدَرِّبُ: «الصَّديقُ الوَفِيُّ هُوَ البَطَلُ الحَقيقِيُّ.»": "s04-008.mp3", "أَخَذَ كُلٌّ مِنْ سامي وَعُمَرَ ميدالِيَّةً ذَهَبِيَّةً.": "s04-009.mp3", "الرِّياضَةُ": "s04-010.mp3", "انْطَلِقوا": "s04-011.mp3", "المُدَرِّبُ": "s04-012.mp3", "مُسْتَعِدٌّ": "s04-013.mp3", "سامي مُسْتَعِدٌّ": "s04-014.mp3", "وَقَفَ الأَطْفالُ": "s04-015.mp3", "وَساعَدَ صَديقَهُ": "s04-016.mp3", "في يَوْمِ الرِّياضَةِ": "s04-017.mp3", "كانَ صَديقُهُ عُمَرُ": "s04-018.mp3", "في يَوْمِ الرِّياضَةِ، وَقَفَ الأَطْفالُ عِنْدَ خَطِّ البِدايَةِ": "s04-019.mp3", "صَفَّرَ المُدَرِّبُ: واحِد، اثْنانِ، ثَلاثَة": "s04-020.mp3", "سامي ساعَدَ صَديقَهُ": "s04-021.mp3", "أحبّ حصّة الرياضة.": "s04-022.mp3", "خَطُّ البِدايَةِ": "s04-023.mp3", "وقف اللاعبون عند خطّ البداية.": "s04-024.mp3", "أنا مستعدٌّ للاختبار.": "s04-025.mp3", "قَلْبٌ": "s04-026.mp3", "قلبي يدقّ بسرعة.": "s04-027.mp3", "يَدُقُّ": "s04-028.mp3", "يدقّ قلبي عندما أجري.": "s04-029.mp3", "صَفَّرَ": "s04-030.mp3", "صفّر الحَكَمُ فبدأت المباراة.": "s04-031.mp3", "قال المدرّب: أحسنتم!": "s04-032.mp3", "انطلقوا يا أبطال!": "s04-033.mp3", "بِقُوَّةٍ": "s04-034.mp3", "ضرب الكرةَ بقوّةٍ.": "s04-035.mp3", "أَمامَهُ": "s04-036.mp3", "السيّارةُ أمامَ البيت.": "s04-037.mp3", "فَجْأَةً": "s04-038.mp3", "فجأةً انقطع الضوء.": "s04-039.mp3", "سَقَطَ": "s04-040.mp3", "سقط الكوبُ من يدي.": "s04-041.mp3", "تَوَقَّفَ": "s04-042.mp3", "توقّف الباص عند المدرسة.": "s04-043.mp3", "ساعَدَ": "s04-044.mp3", "ساعدتُ أمّي في المطبخ.": "s04-045.mp3", "خَطُّ النِّهايَةِ": "s04-046.mp3", "وصل أحمد إلى خطّ النهاية.": "s04-047.mp3", "صَفَّقَ": "s04-048.mp3", "صفّق الطلّاب للفائز.": "s04-049.mp3", "الوَفِيُّ": "s04-050.mp3", "الصديقُ الوفيُّ كنزٌ.": "s04-051.mp3", "البَطَلُ": "s04-052.mp3", "أنت بطلٌ!": "s04-053.mp3", "ميدالِيَّةٌ ذَهَبِيَّةٌ": "s04-054.mp3", "فاز بميداليةٍ ذهبيّةٍ.": "s04-055.mp3", "الرِّياضَةِ": "s04-056.mp3", "خَطِّ البِدايَةِ": "s04-057.mp3", "قَلْبُهُ": "s04-058.mp3", "خَطِّ النِّهايَةِ": "s04-059.mp3", "ميدالِيَّةً ذَهَبِيَّةً": "s04-060.mp3", "يَوْمِ": "s04-061.mp3", "وَقَفَ": "s04-062.mp3", "الأَطْفالُ": "s04-063.mp3", "خَطِّ": "s04-064.mp3", "البِدايَةِ": "s04-065.mp3", "بِسُرْعَةٍ": "s04-066.mp3", "واحِد": "s04-067.mp3", "اثْنانِ": "s04-068.mp3", "ثَلاثَة": "s04-069.mp3", "كانَ": "s04-070.mp3", "صَديقُهُ": "s04-071.mp3", "عُمَرُ": "s04-072.mp3", "عَلى": "s04-073.mp3", "الأَرْضِ": "s04-074.mp3", "وَساعَدَ": "s04-075.mp3", "صَديقَهُ": "s04-076.mp3", "الوُقوفِ": "s04-077.mp3", "وَصَلَ": "s04-078.mp3", "الوَلَدانِ": "s04-079.mp3", "النِّهايَةِ": "s04-080.mp3", "مَعًا": "s04-081.mp3", "آخِرِ": "s04-082.mp3", "السِّباقِ": "s04-083.mp3", "الجَميعُ": "s04-084.mp3", "لَهُما": "s04-085.mp3", "الصَّديقُ": "s04-086.mp3", "هُوَ": "s04-087.mp3", "الحَقيقِيُّ": "s04-088.mp3", "أَخَذَ": "s04-089.mp3", "كُلٌّ": "s04-090.mp3", "مِنْ": "s04-091.mp3", "وَعُمَرَ": "s04-092.mp3", "ميدالِيَّةً": "s04-093.mp3", "ذَهَبِيَّةً": "s04-094.mp3", "اليَوْمَ عيدُ ميلادِ أَبي. قَرَّرَتْ أُمّي أَنْ تَصْنَعَ كَعْكَةً.": "s05-001.mp3", "قالَتْ أُمّي: «يا سامي، اغْسِلْ يَدَيْكَ، وَأَحْضِرِ البَيْضَ.»": "s05-002.mp3", "غَسَلَ سامي يَدَيْهِ، وَأَحْضَرَ ثَلاثَ بَيْضاتٍ.": "s05-003.mp3", "قالَتْ لِلَيْلى: «يا لَيْلى، ضَعي الدَّقيقَ وَالسُّكَّرَ في الوِعاءِ.»": "s05-004.mp3", "خَلَطَ سامي وَلَيْلى كُلَّ شَيْءٍ بِالمِلْعَقَةِ.": "s05-005.mp3", "وَضَعَتْ أُمّي الكَعْكَةَ في الفُرْنِ. بَعْدَ نِصْفِ ساعَةٍ، فاحَتْ رائِحَةٌ طَيِّبَةٌ.": "s05-006.mp3", "زَيَّنَ الطِّفْلانِ الكَعْكَةَ بِالشّوكولاتَةِ وَالفَراوِلَةِ.": "s05-007.mp3", "في المَساءِ، دَخَلَ أَبي، فَصاحَ الجَميعُ: «عيدُ ميلادٍ سَعيدٌ!»": "s05-008.mp3", "ابْتَسَمَ أَبي وَقالَ: «أَنا أُحِبُّ كَعْكَتَكُمْ، وَأُحِبُّكُمْ أَكْثَرَ!»": "s05-009.mp3", "الفَراوِلَةُ": "s05-010.mp3", "المِلْعَقَةُ": "s05-011.mp3", "الدَّقيقُ": "s05-012.mp3", "الوِعاءُ": "s05-013.mp3", "قالَتْ أُمّي": "s05-014.mp3", "دَخَلَ أَبي": "s05-015.mp3", "ضَعي الدَّقيقَ": "s05-016.mp3", "غَسَلَ سامي يَدَيْهِ": "s05-017.mp3", "أَنا أُحِبُّ كَعْكَتَكُمْ": "s05-018.mp3", "اليَوْمَ عيدُ ميلادِ أَبي": "s05-019.mp3", "قَرَّرَتْ أُمّي أَنْ تَصْنَعَ كَعْكَةً": "s05-020.mp3", "وَضَعَتْ أُمّي الكَعْكَةَ في الفُرْنِ": "s05-021.mp3", "عيدُ ميلادٍ": "s05-022.mp3", "عيد ميلادي في الشتاء.": "s05-023.mp3", "قَرَّرَتْ": "s05-024.mp3", "قرّرتُ أن أقرأ كلّ يوم.": "s05-025.mp3", "تَصْنَعُ": "s05-026.mp3", "تصنعُ جدّتي الخبزَ.": "s05-027.mp3", "كَعْكَةٌ": "s05-028.mp3", "أكلنا كعكةً لذيذةً.": "s05-029.mp3", "اغْسِلْ": "s05-030.mp3", "اغسلْ يديك قبل الأكل.": "s05-031.mp3", "البَيْضُ": "s05-032.mp3", "أكلتُ بيضةً في الفطور.": "s05-033.mp3", "الخبزُ من الدقيق.": "s05-034.mp3", "السُّكَّرُ": "s05-035.mp3", "لا أضع سكّرًا كثيرًا.": "s05-036.mp3", "وضعتْ أمّي الماء في الوعاء.": "s05-037.mp3", "خَلَطَ": "s05-038.mp3", "خلط أبي الألوانَ.": "s05-039.mp3", "آكل الأرزّ بالملعقة.": "s05-040.mp3", "الفُرْنُ": "s05-041.mp3", "الكعكةُ في الفرن.": "s05-042.mp3", "نِصْفُ ساعَةٍ": "s05-043.mp3", "انتظرتُ نصفَ ساعةٍ.": "s05-044.mp3", "رائِحَةٌ": "s05-045.mp3", "رائحةُ الوردةِ طيّبةٌ.": "s05-046.mp3", "زَيَّنَ": "s05-047.mp3", "زيّنّا الفصلَ بالبالونات.": "s05-048.mp3", "الفراولةُ حمراءُ.": "s05-049.mp3", "صاحَ": "s05-050.mp3", "صاح الأطفالُ: هيّا!": "s05-051.mp3", "ابْتَسَمَ": "s05-052.mp3", "ابتسمتِ المعلّمةُ لي.": "s05-053.mp3", "عيدُ ميلادِ": "s05-054.mp3", "تَصْنَعَ": "s05-055.mp3", "كَعْكَةً": "s05-056.mp3", "البَيْضَ": "s05-057.mp3", "الدَّقيقَ": "s05-058.mp3", "السُّكَّرَ": "s05-059.mp3", "الوِعاءِ": "s05-060.mp3", "المِلْعَقَةِ": "s05-061.mp3", "الفُرْنِ": "s05-062.mp3", "نِصْفِ ساعَةٍ": "s05-063.mp3", "الفَراوِلَةِ": "s05-064.mp3", "اليَوْمَ": "s05-065.mp3", "عيدُ": "s05-066.mp3", "ميلادِ": "s05-067.mp3", "أَبي": "s05-068.mp3", "أُمّي": "s05-069.mp3", "أَنْ": "s05-070.mp3", "يَدَيْكَ": "s05-071.mp3", "وَأَحْضِرِ": "s05-072.mp3", "غَسَلَ": "s05-073.mp3", "يَدَيْهِ": "s05-074.mp3", "ثَلاثَ": "s05-075.mp3", "بَيْضاتٍ": "s05-076.mp3", "لِلَيْلى": "s05-077.mp3", "ضَعي": "s05-078.mp3", "وَالسُّكَّرَ": "s05-079.mp3", "كُلَّ": "s05-080.mp3", "شَيْءٍ": "s05-081.mp3", "بِالمِلْعَقَةِ": "s05-082.mp3", "وَضَعَتْ": "s05-083.mp3", "الكَعْكَةَ": "s05-084.mp3", "بَعْدَ": "s05-085.mp3", "نِصْفِ": "s05-086.mp3", "ساعَةٍ": "s05-087.mp3", "فاحَتْ": "s05-088.mp3", "طَيِّبَةٌ": "s05-089.mp3", "الطِّفْلانِ": "s05-090.mp3", "بِالشّوكولاتَةِ": "s05-091.mp3", "وَالفَراوِلَةِ": "s05-092.mp3", "دَخَلَ": "s05-093.mp3", "فَصاحَ": "s05-094.mp3", "ميلادٍ": "s05-095.mp3", "سَعيدٌ": "s05-096.mp3", "أَنا": "s05-097.mp3", "أُحِبُّ": "s05-098.mp3", "كَعْكَتَكُمْ": "s05-099.mp3", "وَأُحِبُّكُمْ": "s05-100.mp3", "أَكْثَرَ": "s05-101.mp3", "في يَوْمِ الجُمُعَةِ، ذَهَبَتِ العائِلَةُ إلى البَحْرِ.": "s06-001.mp3", "كانَ الماءُ أَزْرَقَ صافِيًا، وَالرَّمْلُ ناعِمًا وَدافِئًا.": "s06-002.mp3", "بَنى سامي قَلْعَةً كَبيرَةً مِنَ الرَّمْلِ، وَجَمَعَتْ لَيْلى أَصْدافًا مُلَوَّنَةً.": "s06-003.mp3", "نادى أَبي: «يا أَوْلادُ، لا تَبْتَعِدوا عَنِ الشّاطِئِ!»": "s06-004.mp3", "فَجْأَةً، جاءَتْ مَوْجَةٌ عالِيَةٌ، وَهَدَمَتِ القَلْعَةَ!": "s06-005.mp3", "حَزِنَ سامي، فَقالَتْ لَيْلى: «يا أَخي، لا تَحْزَنْ، سَأُساعِدُكَ.»": "s06-006.mp3", "بَنى الأَخَوانِ قَلْعَةً جَديدَةً بَعيدَةً عَنِ الماءِ، وَزَيَّناها بِالأَصْدافِ.": "s06-007.mp3", "قالَتْ أُمّي: «يا سامي، يا لَيْلى، قَلْعَتُكُما رائِعَةٌ!»": "s06-008.mp3", "وَفي المَساءِ، شاهَدَتِ العائِلَةُ الشَّمْسَ وَهِيَ تَغيبُ في البَحْرِ.": "s06-009.mp3", "العائِلَةُ": "s06-010.mp3", "تَبْتَعِدوا": "s06-011.mp3", "الشّاطِئُ": "s06-012.mp3", "الرَّمْلُ": "s06-013.mp3", "نادى أَبي": "s06-014.mp3", "وَزَيَّناها بِالأَصْدافِ": "s06-015.mp3", "ذَهَبَتِ العائِلَةُ": "s06-016.mp3", "في يَوْمِ الجُمُعَةِ": "s06-017.mp3", "بَنى سامي قَلْعَةً": "s06-018.mp3", "في يَوْمِ الجُمُعَةِ، ذَهَبَتِ العائِلَةُ إلى البَحْرِ": "s06-019.mp3", "كانَ الماءُ أَزْرَقَ صافِيًا، وَالرَّمْلُ ناعِمًا وَدافِئًا": "s06-020.mp3", "يا أَخي لا تَحْزَنْ": "s06-021.mp3", "عائلتي صغيرةٌ وسعيدةٌ.": "s06-022.mp3", "صافٍ": "s06-023.mp3", "الماءُ صافٍ.": "s06-024.mp3", "لعبتُ بالرمل.": "s06-025.mp3", "ناعِمٌ": "s06-026.mp3", "شعرُ القطّةِ ناعمٌ.": "s06-027.mp3", "دافِئٌ": "s06-028.mp3", "الحليبُ دافئٌ.": "s06-029.mp3", "قَلْعَةٌ": "s06-030.mp3", "بنيتُ قلعةً من الرمل.": "s06-031.mp3", "أَصْدافٌ": "s06-032.mp3", "جمعتُ أصدافًا من الشاطئ.": "s06-033.mp3", "مُلَوَّنَةٌ": "s06-034.mp3", "عندي أقلامٌ ملوّنةٌ.": "s06-035.mp3", "نادى": "s06-036.mp3", "نادى أبي: يا سامي!": "s06-037.mp3", "لا تبتعدوا عن البيت.": "s06-038.mp3", "نلعب على الشاطئ.": "s06-039.mp3", "مَوْجَةٌ": "s06-040.mp3", "جاءت موجةٌ كبيرةٌ.": "s06-041.mp3", "هَدَمَتْ": "s06-042.mp3", "هدمتِ الريحُ الخيمة.": "s06-043.mp3", "حَزِنَ": "s06-044.mp3", "حزن الولدُ لأنّ لعبته انكسرت.": "s06-045.mp3", "تَغيبُ": "s06-046.mp3", "تغيبُ الشمسُ في المساء.": "s06-047.mp3", "صافِيًا": "s06-048.mp3", "ناعِمًا": "s06-049.mp3", "دافِئًا": "s06-050.mp3", "قَلْعَةً": "s06-051.mp3", "أَصْدافًا": "s06-052.mp3", "مُلَوَّنَةً": "s06-053.mp3", "الشّاطِئِ": "s06-054.mp3", "هَدَمَتِ": "s06-055.mp3", "الجُمُعَةِ": "s06-056.mp3", "ذَهَبَتِ": "s06-057.mp3", "البَحْرِ": "s06-058.mp3", "الماءُ": "s06-059.mp3", "أَزْرَقَ": "s06-060.mp3", "وَالرَّمْلُ": "s06-061.mp3", "وَدافِئًا": "s06-062.mp3", "بَنى": "s06-063.mp3", "مِنَ": "s06-064.mp3", "الرَّمْلِ": "s06-065.mp3", "وَجَمَعَتْ": "s06-066.mp3", "أَوْلادُ": "s06-067.mp3", "لا": "s06-068.mp3", "عَنِ": "s06-069.mp3", "عالِيَةٌ": "s06-070.mp3", "وَهَدَمَتِ": "s06-071.mp3", "القَلْعَةَ": "s06-072.mp3", "فَقالَتْ": "s06-073.mp3", "أَخي": "s06-074.mp3", "تَحْزَنْ": "s06-075.mp3", "سَأُساعِدُكَ": "s06-076.mp3", "الأَخَوانِ": "s06-077.mp3", "جَديدَةً": "s06-078.mp3", "بَعيدَةً": "s06-079.mp3", "الماءِ": "s06-080.mp3", "وَزَيَّناها": "s06-081.mp3", "بِالأَصْدافِ": "s06-082.mp3", "قَلْعَتُكُما": "s06-083.mp3", "رائِعَةٌ": "s06-084.mp3", "وَفي": "s06-085.mp3", "شاهَدَتِ": "s06-086.mp3", "الشَّمْسَ": "s06-087.mp3", "اسْتَيْقَظَ سامي، وَنَظَرَ مِنَ النّافِذَةِ. كانَتِ السَّماءُ رَمادِيَّةً، وَالرّيحُ قَوِيَّةً.": "s07-001.mp3", "بَدَأَ المَطَرُ يَنْزِلُ بِغَزارَةٍ. قالَ سامي بِحُزْنٍ: «لَنْ نَلْعَبَ في الحَديقَةِ اليَوْمَ.»": "s07-002.mp3", "قالَتْ جَدَّتي: «المَطَرُ خَيْرٌ يا سامي. الأَرْضُ عَطْشى، وَالأَشْجارُ تَشْرَبُ الآنَ.»": "s07-003.mp3", "لَبِسَ سامي مِعْطَفَهُ الأَصْفَرَ وَحِذاءَهُ الطَّويلَ، وَوَقَفَ مَعَ جَدَّتِهِ عِنْدَ البابِ.": "s07-004.mp3", "مَدَّ يَدَهُ، فَأَصْبَحَتْ يَدُهُ مُبْتَلَّةً. ضَحِكَ سامي.": "s07-005.mp3", "بَعْدَ ساعَةٍ، تَوَقَّفَ المَطَرُ، وَظَهَرَتِ الشَّمْسُ ساطِعَةً.": "s07-006.mp3", "وَفي السَّماءِ ظَهَرَ قَوْسُ قُزَحٍ بِأَلْوانٍ كَثيرَةٍ: أَحْمَرَ وَبُرْتُقالِيٍّ وَأَصْفَرَ وَأَخْضَرَ وَأَزْرَقَ وَبَنَفْسَجِيٍّ.": "s07-007.mp3", "قالَ سامي: «أَنا الآنَ أُحِبُّ الأَيّامَ المُمْطِرَةَ!»": "s07-008.mp3", "النّافِذَةُ": "s07-009.mp3", "المُمْطِرَةُ": "s07-010.mp3", "اسْتَيْقَظَ": "s07-011.mp3", "بِغَزارَةٍ": "s07-012.mp3", "اسْتَيْقَظَ سامي": "s07-013.mp3", "تَوَقَّفَ المَطَرُ": "s07-014.mp3", "المَطَرُ خَيْرٌ": "s07-015.mp3", "وَنَظَرَ مِنَ النّافِذَةِ": "s07-016.mp3", "نَلْعَبَ في الحَديقَةِ": "s07-017.mp3", "اسْتَيْقَظَ سامي، وَنَظَرَ مِنَ النّافِذَةِ": "s07-018.mp3", "كانَتِ السَّماءُ رَمادِيَّةً، وَالرّيحُ قَوِيَّةً": "s07-019.mp3", "ظَهَرَتِ الشَّمْسُ ساطِعَةً": "s07-020.mp3", "استيقظتُ في السابعة.": "s07-021.mp3", "افتحِ النافذةَ.": "s07-022.mp3", "رَمادِيَّةٌ / رَمادِيٌّ": "s07-023.mp3", "سماءٌ رماديّةٌ — قميصٌ رماديٌّ": "s07-024.mp3", "الرّيحُ": "s07-025.mp3", "الريحُ قويّةٌ اليوم.": "s07-026.mp3", "المَطَرُ": "s07-027.mp3", "نزل المطرُ في الليل.": "s07-028.mp3", "نزل المطرُ بغزارةٍ.": "s07-029.mp3", "جَدَّتي": "s07-030.mp3", "جدّتي تحكي لي القصص.": "s07-031.mp3", "خَيْرٌ": "s07-032.mp3", "المطرُ خيرٌ للأرض.": "s07-033.mp3", "عَطْشى": "s07-034.mp3", "الزهورُ عطشى.": "s07-035.mp3", "مِعْطَفٌ": "s07-036.mp3", "لبستُ معطفي.": "s07-037.mp3", "حِذاءٌ": "s07-038.mp3", "حذائي جديدٌ.": "s07-039.mp3", "مَدَّ": "s07-040.mp3", "مدّ يده ليسلّم عليّ.": "s07-041.mp3", "مُبْتَلَّةٌ": "s07-042.mp3", "يدي مبتلّةٌ.": "s07-043.mp3", "ساطِعَةٌ": "s07-044.mp3", "الشمسُ ساطعةٌ.": "s07-045.mp3", "قَوْسُ قُزَحٍ": "s07-046.mp3", "رأيتُ قوسَ قزحٍ.": "s07-047.mp3", "بُرْتُقالِيٌّ / بُرْتُقالِيَّةٌ": "s07-048.mp3", "قميصٌ برتقاليٌّ — كرةٌ برتقاليّةٌ": "s07-049.mp3", "بَنَفْسَجِيٌّ / بَنَفْسَجِيَّةٌ": "s07-050.mp3", "حقيبةٌ بنفسجيّةٌ.": "s07-051.mp3", "أحبّ الأيامَ الممطرةَ.": "s07-052.mp3", "النّافِذَةِ": "s07-053.mp3", "رَمادِيَّةً": "s07-054.mp3", "مِعْطَفَهُ": "s07-055.mp3", "حِذاءَهُ": "s07-056.mp3", "مُبْتَلَّةً": "s07-057.mp3", "ساطِعَةً": "s07-058.mp3", "بُرْتُقالِيٍّ": "s07-059.mp3", "بَنَفْسَجِيٍّ": "s07-060.mp3", "المُمْطِرَةَ": "s07-061.mp3", "وَنَظَرَ": "s07-062.mp3", "السَّماءُ": "s07-063.mp3", "وَالرّيحُ": "s07-064.mp3", "قَوِيَّةً": "s07-065.mp3", "بَدَأَ": "s07-066.mp3", "يَنْزِلُ": "s07-067.mp3", "بِحُزْنٍ": "s07-068.mp3", "لَنْ": "s07-069.mp3", "نَلْعَبَ": "s07-070.mp3", "الحَديقَةِ": "s07-071.mp3", "الأَرْضُ": "s07-072.mp3", "وَالأَشْجارُ": "s07-073.mp3", "تَشْرَبُ": "s07-074.mp3", "الآنَ": "s07-075.mp3", "لَبِسَ": "s07-076.mp3", "الأَصْفَرَ": "s07-077.mp3", "وَحِذاءَهُ": "s07-078.mp3", "الطَّويلَ": "s07-079.mp3", "وَوَقَفَ": "s07-080.mp3", "جَدَّتِهِ": "s07-081.mp3", "البابِ": "s07-082.mp3", "يَدَهُ": "s07-083.mp3", "فَأَصْبَحَتْ": "s07-084.mp3", "يَدُهُ": "s07-085.mp3", "وَظَهَرَتِ": "s07-086.mp3", "الشَّمْسُ": "s07-087.mp3", "السَّماءِ": "s07-088.mp3", "ظَهَرَ": "s07-089.mp3", "قَوْسُ": "s07-090.mp3", "قُزَحٍ": "s07-091.mp3", "بِأَلْوانٍ": "s07-092.mp3", "كَثيرَةٍ": "s07-093.mp3", "أَحْمَرَ": "s07-094.mp3", "وَبُرْتُقالِيٍّ": "s07-095.mp3", "وَأَصْفَرَ": "s07-096.mp3", "وَأَخْضَرَ": "s07-097.mp3", "وَأَزْرَقَ": "s07-098.mp3", "وَبَنَفْسَجِيٍّ": "s07-099.mp3", "الأَيّامَ": "s07-100.mp3", "أَعْلَنَتِ المُعَلِّمَةُ عَنْ مُسابَقَةٍ: «مَنْ يَصْنَعُ أَجْمَلَ اخْتِراعٍ؟»": "s08-001.mp3", "فَكَّرَ سامي كَثيرًا، ثُمَّ قَرَّرَ أَنْ يَصْنَعَ روبوتًا.": "s08-002.mp3", "جَمَعَ سامي عُلَبًا فارِغَةً، وَأَسْلاكًا، وَمِصْباحَيْنِ صَغيرَيْنِ.": "s08-003.mp3", "ساعَدَهُ أَبوهُ في تَرْكيبِ البَطّارِيَّةِ.": "s08-004.mp3", "صارَ لِلرّوبوتِ عَيْنانِ تُضيئانِ، وَيَدانِ تَتَحَرَّكانِ. سَمّاهُ سامي «نَجْم».": "s08-005.mp3", "في يَوْمِ المُسابَقَةِ، وَضَعَ سامي روبوتَهُ عَلى الطّاوِلَةِ. كانَتْ يَداهُ تَرْتَجِفانِ مِنَ الخَوْفِ.": "s08-006.mp3", "ضَغَطَ عَلى الزِّرِّ... فَأَضاءَتْ عَيْنا الرّوبوتِ، وَرَفَعَ يَدَهُ، وَقالَ بِصَوْتٍ مُسَجَّلٍ: «مَرْحَبًا!»": "s08-007.mp3", "ضَحِكَ الطُّلّابُ، وَصَفَّقوا بِحَماسٍ.": "s08-008.mp3", "قالَتِ المُعَلِّمَةُ: «اخْتِراعُكَ رائِعٌ يا سامي!»": "s08-009.mp3", "فازَ سامي بِالجائِزَةِ الأولى، وَوَضَعَها في غُرْفَتِهِ بِجانِبِ روبوتِهِ.": "s08-010.mp3", "البَطّارِيَّةُ": "s08-011.mp3", "الطّاوِلَةُ": "s08-012.mp3", "تَرْتَجِفانِ": "s08-013.mp3", "الجائِزَةُ": "s08-014.mp3", "وَمِصْباحَيْنِ صَغيرَيْنِ": "s08-015.mp3", "أَعْلَنَتِ المُعَلِّمَةُ": "s08-016.mp3", "في يَوْمِ": "s08-017.mp3", "فَكَّرَ سامي كَثيرًا": "s08-018.mp3", "جَمَعَ سامي عُلَبًا": "s08-019.mp3", "أَعْلَنَتِ المُعَلِّمَةُ عَنْ مُسابَقَةٍ: مَنْ يَصْنَعُ أَجْمَلَ اخْتِراعٍ": "s08-020.mp3", "فَكَّرَ سامي كَثيرًا، ثُمَّ قَرَّرَ أَنْ يَصْنَعَ روبوتًا": "s08-021.mp3", "اخْتِراعُكَ رائِعٌ يا سامي": "s08-022.mp3", "أَعْلَنَتْ": "s08-023.mp3", "أعلنتِ المدرسةُ عن رحلةٍ.": "s08-024.mp3", "مُسابَقَةٌ": "s08-025.mp3", "شاركتُ في مسابقة الرسم.": "s08-026.mp3", "اخْتِراعٌ": "s08-027.mp3", "الهاتفُ اختراعٌ مهمّ.": "s08-028.mp3", "فَكَّرَ": "s08-029.mp3", "فكّرتُ في حلّ السؤال.": "s08-030.mp3", "روبوتٌ": "s08-031.mp3", "صنعتُ روبوتًا صغيرًا.": "s08-032.mp3", "عُلَبٌ فارِغَةٌ": "s08-033.mp3", "جمعتُ علبًا فارغةً.": "s08-034.mp3", "أَسْلاكٌ": "s08-035.mp3", "لا تلمسِ الأسلاكَ!": "s08-036.mp3", "مِصْباحٌ": "s08-037.mp3", "أطفأتُ المصباحَ.": "s08-038.mp3", "نفدتِ البطّاريةُ.": "s08-039.mp3", "تُضيئانِ": "s08-040.mp3", "النجومُ تضيءُ في الليل.": "s08-041.mp3", "الكتابُ على الطاولة.": "s08-042.mp3", "ارتجف من البرد.": "s08-043.mp3", "ضَغَطَ": "s08-044.mp3", "ضغطتُ على الجرس.": "s08-045.mp3", "الزِّرُّ": "s08-046.mp3", "اضغطِ الزرَّ الأحمرَ.": "s08-047.mp3", "بِحَماسٍ": "s08-048.mp3", "لعبنا بحماسٍ.": "s08-049.mp3", "فازَ": "s08-050.mp3", "فاز فريقُنا.": "s08-051.mp3", "أخذتُ الجائزةَ الأولى.": "s08-052.mp3", "أَعْلَنَتِ": "s08-053.mp3", "مُسابَقَةٍ": "s08-054.mp3", "اخْتِراعٍ": "s08-055.mp3", "روبوتًا": "s08-056.mp3", "عُلَبًا فارِغَةً": "s08-057.mp3", "أَسْلاكًا": "s08-058.mp3", "مِصْباحَيْنِ": "s08-059.mp3", "البَطّارِيَّةِ": "s08-060.mp3", "الطّاوِلَةِ": "s08-061.mp3", "الزِّرِّ": "s08-062.mp3", "الجائِزَةِ": "s08-063.mp3", "المُعَلِّمَةُ": "s08-064.mp3", "عَنْ": "s08-065.mp3", "مَنْ": "s08-066.mp3", "يَصْنَعُ": "s08-067.mp3", "أَجْمَلَ": "s08-068.mp3", "كَثيرًا": "s08-069.mp3", "قَرَّرَ": "s08-070.mp3", "يَصْنَعَ": "s08-071.mp3", "جَمَعَ": "s08-072.mp3", "عُلَبًا": "s08-073.mp3", "فارِغَةً": "s08-074.mp3", "وَأَسْلاكًا": "s08-075.mp3", "وَمِصْباحَيْنِ": "s08-076.mp3", "صَغيرَيْنِ": "s08-077.mp3", "ساعَدَهُ": "s08-078.mp3", "أَبوهُ": "s08-079.mp3", "تَرْكيبِ": "s08-080.mp3", "صارَ": "s08-081.mp3", "لِلرّوبوتِ": "s08-082.mp3", "عَيْنانِ": "s08-083.mp3", "وَيَدانِ": "s08-084.mp3", "تَتَحَرَّكانِ": "s08-085.mp3", "سَمّاهُ": "s08-086.mp3", "نَجْم": "s08-087.mp3", "المُسابَقَةِ": "s08-088.mp3", "وَضَعَ": "s08-089.mp3", "روبوتَهُ": "s08-090.mp3", "كانَتْ": "s08-091.mp3", "يَداهُ": "s08-092.mp3", "الخَوْفِ": "s08-093.mp3", "فَأَضاءَتْ": "s08-094.mp3", "عَيْنا": "s08-095.mp3", "الرّوبوتِ": "s08-096.mp3", "وَرَفَعَ": "s08-097.mp3", "بِصَوْتٍ": "s08-098.mp3", "مُسَجَّلٍ": "s08-099.mp3", "مَرْحَبًا": "s08-100.mp3", "الطُّلّابُ": "s08-101.mp3", "وَصَفَّقوا": "s08-102.mp3", "قالَتِ": "s08-103.mp3", "اخْتِراعُكَ": "s08-104.mp3", "رائِعٌ": "s08-105.mp3", "بِالجائِزَةِ": "s08-106.mp3", "الأولى": "s08-107.mp3", "وَوَضَعَها": "s08-108.mp3", "غُرْفَتِهِ": "s08-109.mp3", "بِجانِبِ": "s08-110.mp3", "روبوتِهِ": "s08-111.mp3", "في عُطْلَةِ الشِّتاءِ، خَرَجَتِ العائِلَةُ مَعَ جَدّي إلى الصَّحْراءِ.": "s09-001.mp3", "نَصَبَ أَبي الخَيْمَةَ، وَأَشْعَلَ جَدّي النّارَ.": "s09-002.mp3", "جَلَسَ الجَميعُ حَوْلَ النّارِ. كانَتِ الرِّمالُ ذَهَبِيَّةً، وَالجِمالُ تَجْلِسُ بِهُدوءٍ قَريبًا مِنْهُمْ.": "s09-003.mp3", "عِنْدَما جاءَ اللَّيْلُ، رَفَعَ سامي رَأْسَهُ إلى السَّماءِ وَصاحَ: «ما أَكْثَرَ النُّجومَ!»": "s09-004.mp3", "كانَتِ النُّجومُ لامِعَةً، كَأَنَّها حَبّاتُ لُؤْلُؤٍ.": "s09-005.mp3", "قالَ جَدّي: «في الماضي، كانَ النّاسُ يَعْرِفونَ الطَّريقَ بِالنُّجومِ.»": "s09-006.mp3", "سَأَلَتْ لَيْلى: «كَيْفَ يا جَدّي؟»": "s09-007.mp3", "أَشارَ جَدّي إلى نَجْمٍ ساطِعٍ وَقالَ: «هذا نَجْمٌ لا يَتَحَرَّكُ. إذا نَظَرْتِ إلَيْهِ عَرَفْتِ جِهَةَ الشَّمالِ.»": "s09-008.mp3", "شَرِبَ الجَميعُ الحَليبَ الدّافِئَ، وَسَمِعوا حِكاياتِ جَدّي.": "s09-009.mp3", "نامَ سامي في الخَيْمَةِ، وَحَلُمَ أَنَّهُ يُسافِرُ بَيْنَ النُّجومِ.": "s09-010.mp3", "الصَّحْراءُ": "s09-011.mp3", "الشِّتاءُ": "s09-012.mp3", "الخَيْمَةُ": "s09-013.mp3", "الرِّمالُ": "s09-014.mp3", "قالَ جَدّي": "s09-015.mp3", "كانَتِ الرِّمالُ": "s09-016.mp3", "يا جَدّي": "s09-017.mp3", "في عُطْلَةِ الشِّتاءِ": "s09-018.mp3", "العائِلَةُ مَعَ جَدّي": "s09-019.mp3", "في عُطْلَةِ الشِّتاءِ، خَرَجَتِ العائِلَةُ مَعَ جَدّي إلى الصَّحْراءِ": "s09-020.mp3", "نَصَبَ أَبي الخَيْمَةَ، وَأَشْعَلَ جَدّي النّارَ": "s09-021.mp3", "النُّجومُ لامِعَةٌ في السَّماءِ": "s09-022.mp3", "عُطْلَةٌ": "s09-023.mp3", "سافرنا في العطلة.": "s09-024.mp3", "الجوّ باردٌ في الشتاء.": "s09-025.mp3", "جَدّي": "s09-026.mp3", "جدّي يحبّ القهوة.": "s09-027.mp3", "في الصحراء جمالٌ كثيرة.": "s09-028.mp3", "نَصَبَ": "s09-029.mp3", "نصب الرجالُ الخيمة.": "s09-030.mp3", "نمنا في الخيمة.": "s09-031.mp3", "أَشْعَلَ": "s09-032.mp3", "أشعل أبي الشمعة.": "s09-033.mp3", "حَوْلَ": "s09-034.mp3", "جلسنا حولَ الطاولة.": "s09-035.mp3", "الرمالُ ذهبيّةٌ.": "s09-036.mp3", "الجِمالُ": "s09-037.mp3", "الجمالُ تشربُ الماء.": "s09-038.mp3", "بِهُدوءٍ": "s09-039.mp3", "قرأتُ بهدوءٍ.": "s09-040.mp3", "النُّجومُ": "s09-041.mp3", "النجومُ لامعةٌ.": "s09-042.mp3", "لامِعَةٌ": "s09-043.mp3", "ساعتي لامعةٌ.": "s09-044.mp3", "لُؤْلُؤٌ": "s09-045.mp3", "عقدُ أمّي من اللؤلؤ.": "s09-046.mp3", "الماضي": "s09-047.mp3", "في الماضي لم يكن هاتف.": "s09-048.mp3", "الطَّريقُ": "s09-049.mp3", "الطريقُ إلى المدرسة قصير.": "s09-050.mp3", "أَشارَ": "s09-051.mp3", "أشار المعلّم إلى السبّورة.": "s09-052.mp3", "الشَّمالُ": "s09-053.mp3", "البوصلةُ تشير إلى الشمال.": "s09-054.mp3", "حِكاياتٌ": "s09-055.mp3", "أحبّ حكايات جدّتي.": "s09-056.mp3", "حَلُمَ": "s09-057.mp3", "حلمتُ أنّي أطير.": "s09-058.mp3", "يُسافِرُ": "s09-059.mp3", "يسافرُ أبي بالطائرة.": "s09-060.mp3", "عُطْلَةِ": "s09-061.mp3", "الشِّتاءِ": "s09-062.mp3", "الصَّحْراءِ": "s09-063.mp3", "الخَيْمَةَ": "s09-064.mp3", "النُّجومَ": "s09-065.mp3", "لامِعَةً": "s09-066.mp3", "لُؤْلُؤٍ": "s09-067.mp3", "الطَّريقَ": "s09-068.mp3", "الشَّمالِ": "s09-069.mp3", "حِكاياتِ": "s09-070.mp3", "خَرَجَتِ": "s09-071.mp3", "وَأَشْعَلَ": "s09-072.mp3", "النّارَ": "s09-073.mp3", "جَلَسَ": "s09-074.mp3", "النّارِ": "s09-075.mp3", "وَالجِمالُ": "s09-076.mp3", "تَجْلِسُ": "s09-077.mp3", "قَريبًا": "s09-078.mp3", "مِنْهُمْ": "s09-079.mp3", "عِنْدَما": "s09-080.mp3", "اللَّيْلُ": "s09-081.mp3", "رَفَعَ": "s09-082.mp3", "رَأْسَهُ": "s09-083.mp3", "وَصاحَ": "s09-084.mp3", "ما": "s09-085.mp3", "كَأَنَّها": "s09-086.mp3", "حَبّاتُ": "s09-087.mp3", "النّاسُ": "s09-088.mp3", "يَعْرِفونَ": "s09-089.mp3", "بِالنُّجومِ": "s09-090.mp3", "سَأَلَتْ": "s09-091.mp3", "كَيْفَ": "s09-092.mp3", "نَجْمٍ": "s09-093.mp3", "ساطِعٍ": "s09-094.mp3", "نَجْمٌ": "s09-095.mp3", "يَتَحَرَّكُ": "s09-096.mp3", "إذا": "s09-097.mp3", "نَظَرْتِ": "s09-098.mp3", "إلَيْهِ": "s09-099.mp3", "عَرَفْتِ": "s09-100.mp3", "جِهَةَ": "s09-101.mp3", "شَرِبَ": "s09-102.mp3", "الدّافِئَ": "s09-103.mp3", "وَسَمِعوا": "s09-104.mp3", "نامَ": "s09-105.mp3", "الخَيْمَةِ": "s09-106.mp3", "وَحَلُمَ": "s09-107.mp3", "أَنَّهُ": "s09-108.mp3", "بَيْنَ": "s09-109.mp3", "النُّجومِ": "s09-110.mp3", "أَعْلَنَتِ المَدْرَسَةُ عَنْ «تَحَدّي القِراءَةِ»: مَنْ يَقْرَأُ عَشْرَ قِصَصٍ في شَهْرٍ يَفوزُ بِلَقَبِ «بَطَلِ المَكْتَبَةِ».": "s10-001.mp3", "قالَ سامي في نَفْسِهِ: «القِراءَةُ بِالعَرَبِيَّةِ صَعْبَةٌ عَلَيَّ... لكِنّي سَأُحاوِلُ!»": "s10-002.mp3", "ذَهَبَ سامي إلى المَكْتَبَةِ، فَاسْتَقْبَلَتْهُ أَمينَةُ المَكْتَبَةِ بِابْتِسامَةٍ، وَأَعْطَتْهُ قِصَّةً قَصيرَةً.": "s10-003.mp3", "في البِدايَةِ، كانَ سامي يَقْرَأُ بِبُطْءٍ، وَيَسْأَلُ عَنْ مَعْنى كَلِماتٍ كَثيرَةٍ.": "s10-004.mp3", "كانَ يَكْتُبُ كُلَّ كَلِمَةٍ جَديدَةٍ في دَفْتَرٍ صَغيرٍ.": "s10-005.mp3", "وَكُلَّ يَوْمٍ، كانَ يَقْرَأُ أَسْرَعَ مِنَ اليَوْمِ الَّذي قَبْلَهُ.": "s10-006.mp3", "بَعْدَ أُسْبوعَيْنِ، صارَ دَفْتَرُهُ مَليئًا بِالكَلِماتِ، وَصارَتِ القِراءَةُ مُمْتِعَةً.": "s10-007.mp3", "في آخِرِ الشَّهْرِ، كانَ سامي قَدْ قَرَأَ اثْنَتَيْ عَشْرَةَ قِصَّةً!": "s10-008.mp3", "وَقَفَ سامي عَلى المَسْرَحِ، وَحَمَلَ شَهادَةَ «بَطَلِ المَكْتَبَةِ».": "s10-009.mp3", "قالَ سامي: «السِّرُّ بَسيطٌ: اقْرَأْ قَليلًا كُلَّ يَوْمٍ، وَلا تَسْتَسْلِمْ أَبَدًا!»": "s10-010.mp3", "اسْتَقْبَلَتْهُ": "s10-011.mp3", "المَكْتَبَةُ": "s10-012.mp3", "ابْتِسامَةٌ": "s10-013.mp3", "أُسْبوعانِ": "s10-014.mp3", "تَحَدّي القِراءَةِ": "s10-015.mp3", "السِّرُّ بَسيطٌ": "s10-016.mp3", "عَنْ مَعْنى": "s10-017.mp3", "وَأَعْطَتْهُ قِصَّةً قَصيرَةً": "s10-018.mp3", "فَاسْتَقْبَلَتْهُ أَمينَةُ المَكْتَبَةِ": "s10-019.mp3", "قالَ سامي في نَفْسِهِ: القِراءَةُ بِالعَرَبِيَّةِ صَعْبَةٌ عَلَيَّ": "s10-020.mp3", "كانَ يَكْتُبُ كُلَّ كَلِمَةٍ جَديدَةٍ في دَفْتَرٍ صَغيرٍ": "s10-021.mp3", "اقْرَأْ قَليلًا كُلَّ يَوْمٍ": "s10-022.mp3", "تَحَدّي": "s10-023.mp3", "أحبّ تحدّي القراءة!": "s10-024.mp3", "شَهْرٌ": "s10-025.mp3", "في السنة اثنا عشر شهرًا.": "s10-026.mp3", "لَقَبٌ": "s10-027.mp3", "أخذ لقبَ البطل.": "s10-028.mp3", "أستعيرُ القصصَ من المكتبة.": "s10-029.mp3", "صَعْبَةٌ": "s10-030.mp3", "المسألةُ صعبةٌ قليلًا.": "s10-031.mp3", "سَأُحاوِلُ": "s10-032.mp3", "سأحاولُ مرّةً أخرى.": "s10-033.mp3", "استقبلتنا جدّتي بفرح.": "s10-034.mp3", "أَمينَةُ المَكْتَبَةِ": "s10-035.mp3", "ساعدتني أمينةُ المكتبة.": "s10-036.mp3", "ابتسامتُك جميلةٌ.": "s10-037.mp3", "مَعْنى": "s10-038.mp3", "ما معنى هذه الكلمة؟": "s10-039.mp3", "دَفْتَرٌ": "s10-040.mp3", "كتبتُ الدرسَ في دفتري.": "s10-041.mp3", "أَسْرَعَ": "s10-042.mp3", "أنا أقرأ أسرعَ الآن!": "s10-043.mp3", "العطلةُ أسبوعان.": "s10-044.mp3", "مُمْتِعَةٌ": "s10-045.mp3", "الرحلةُ ممتعةٌ.": "s10-046.mp3", "المَسْرَحُ": "s10-047.mp3", "وقفتُ على المسرح.": "s10-048.mp3", "شَهادَةٌ": "s10-049.mp3", "أخذتُ شهادةَ تقدير.": "s10-050.mp3", "السِّرُّ": "s10-051.mp3", "سأخبرك بسرٍّ!": "s10-052.mp3", "لا تَسْتَسْلِمْ": "s10-053.mp3", "لا تستسلمْ يا بطل!": "s10-054.mp3", "شَهْرٍ": "s10-055.mp3", "لَقَبِ": "s10-056.mp3", "المَكْتَبَةِ": "s10-057.mp3", "ابْتِسامَةٍ": "s10-058.mp3", "دَفْتَرٍ": "s10-059.mp3", "أُسْبوعَيْنِ": "s10-060.mp3", "مُمْتِعَةً": "s10-061.mp3", "المَسْرَحِ": "s10-062.mp3", "شَهادَةَ": "s10-063.mp3", "المَدْرَسَةُ": "s10-064.mp3", "القِراءَةِ": "s10-065.mp3", "يَقْرَأُ": "s10-066.mp3", "عَشْرَ": "s10-067.mp3", "قِصَصٍ": "s10-068.mp3", "يَفوزُ": "s10-069.mp3", "بِلَقَبِ": "s10-070.mp3", "بَطَلِ": "s10-071.mp3", "نَفْسِهِ": "s10-072.mp3", "القِراءَةُ": "s10-073.mp3", "بِالعَرَبِيَّةِ": "s10-074.mp3", "عَلَيَّ": "s10-075.mp3", "لكِنّي": "s10-076.mp3", "فَاسْتَقْبَلَتْهُ": "s10-077.mp3", "أَمينَةُ": "s10-078.mp3", "بِابْتِسامَةٍ": "s10-079.mp3", "وَأَعْطَتْهُ": "s10-080.mp3", "قِصَّةً": "s10-081.mp3", "قَصيرَةً": "s10-082.mp3", "وَيَسْأَلُ": "s10-083.mp3", "كَلِماتٍ": "s10-084.mp3", "يَكْتُبُ": "s10-085.mp3", "كَلِمَةٍ": "s10-086.mp3", "جَديدَةٍ": "s10-087.mp3", "صَغيرٍ": "s10-088.mp3", "وَكُلَّ": "s10-089.mp3", "يَوْمٍ": "s10-090.mp3", "اليَوْمِ": "s10-091.mp3", "الَّذي": "s10-092.mp3", "قَبْلَهُ": "s10-093.mp3", "دَفْتَرُهُ": "s10-094.mp3", "مَليئًا": "s10-095.mp3", "بِالكَلِماتِ": "s10-096.mp3", "وَصارَتِ": "s10-097.mp3", "الشَّهْرِ": "s10-098.mp3", "قَدْ": "s10-099.mp3", "قَرَأَ": "s10-100.mp3", "اثْنَتَيْ": "s10-101.mp3", "عَشْرَةَ": "s10-102.mp3", "وَحَمَلَ": "s10-103.mp3", "بَسيطٌ": "s10-104.mp3", "اقْرَأْ": "s10-105.mp3", "قَليلًا": "s10-106.mp3", "وَلا": "s10-107.mp3", "تَسْتَسْلِمْ": "s10-108.mp3", "أَبَدًا": "s10-109.mp3"};
+let AUD=null,capT=null;
+function caption(t,on){let c=$('#cap');if(!c){c=document.createElement('div');c.id='cap';document.body.appendChild(c)}
+ clearTimeout(capT);if(!on){capT=setTimeout(()=>c.classList.remove('on'),600);return}
+ c.innerHTML='<small>🔊 اسمع واقرأ معه:</small><div>'+esc(tash?t:NOTASH(t))+'</div>';c.classList.add('on');capT=setTimeout(()=>c.classList.remove('on'),Math.max(4000,t.length*180))}
+function ttsSay(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(NOTASH(t).replace(/\//g,'،'));u.lang='ar-SA';u.rate=.8;const v=speechSynthesis.getVoices().find(v=>/^ar/.test(v.lang));if(v)u.voice=v;u.onend=()=>caption(t,false);speechSynthesis.speak(u)}catch(e){}}
+function say(t){t=String(t).replace(/\s+/g,' ').trim();caption(t,true);
+ try{if(AUD){AUD.pause();AUD=null}speechSynthesis.cancel()}catch(e){}
+ const f=AUDIO[t];if(!f){ttsSay(t);return}
+ AUD=new Audio('audio/'+f);AUD.onended=()=>caption(t,false);AUD.onerror=()=>{AUD=null;ttsSay(t)};AUD.play().catch(()=>ttsSay(t))}
+
+// ===== إرسال النتائج للمعلّم =====
+function report(kind,story,data){return;S.q.push({kid:S.name||'بلا اسم',story:story+1,kind,data:Object.assign({t:new Date().toISOString()},data)});save();flush()}
+let flushing=false;
+async function flush(){if(flushing||!S.q.length||!navigator.onLine)return;flushing=true;
+ try{while(S.q.length){const r=await fetch(SB_URL+'/rest/v1/story_reads',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(S.q[0])});if(!r.ok)break;S.q.shift();save()}}catch(e){}
+ flushing=false;const n=$('#net');if(n)n.textContent=S.q.length?('📮 '+AR(S.q.length)+' نتيجة تنتظر الإرسال لمعلّمك'):'✅ وصلت كلّ نتائجك إلى معلّمك'}
+addEventListener('online',flush);
+
+// ===== الصفحة الرئيسية =====
+function home(){
+ stopTimer();const {l,n}=level();
+ const nxt=STORIES.findIndex((_,i)=>unlocked(i)&&stars(i)<3);
+ let mission='🎉 أنهيت كلّ القصص! جرّب أن تقرأ قصّة بلا تشكيل لتحصل على وسام 🧠';
+ if(nxt>=0){const x=st(nxt);mission=!x.noor?`🪜 <b>تحدّيك الآن:</b> اصعد «سُلَّم القراءة» في قصّة «${STORIES[nxt].t}»: مقطعًا مقطعًا، ثمّ كلمة، ثمّ جملة!`:!x.read?`🎯 <b>تحدّيك الآن:</b> اقرأ قصّة «${STORIES[nxt].t}» في أقلّ من <b>${AR(targetSec(nxt))}</b> ثانية!`:!x.s2?`🎯 <b>تحدّيك الآن:</b> أجب عن أسئلة «${STORIES[nxt].t}» واحصل على النجمة الثانية ⭐`:`🎯 <b>تحدّيك الآن:</b> أكمل تدريب القاعدة في «${STORIES[nxt].t}» لتحصل على النجمة الثالثة ⭐`}
+ $('#app').innerHTML=`
+ <div class="top"><h1>📚 تحدّي القصص${S.name?' — '+esc(S.name):''}</h1>
+  <span class="pill">⭐ ${AR(S.pts)} نقطة</span><span class="pill">🔥 ${AR(streak())} ${streak()===1?'يوم':'أيام'}</span>
+  <button class="pill" onclick="report_msg()">📨 رسالة لمعلّمي</button></div>
+ <div class="lvl"><b>${l[1]}</b><div class="bar"><i style="width:${n?Math.min(100,(S.pts-l[0])/(n[0]-l[0])*100):100}%"></i></div><span>${n?'المستوى التالي: '+n[1]+' بعد '+AR(n[0]-S.pts)+' نقطة':'أعلى مستوى! 👑'}</span></div>
+ <div class="mission">${mission}</div>
+ <div class="sylban" onclick="sylHome()"><span class="em">🎯</span><div style="flex:1"><b>تحدّي المقاطع</b><div>اقرأ المقاطع الملوّنة واسبق الساعة! ${AR(Object.values(S.syl||{}).reduce((a,r)=>a+(r.stars||0),0))} / ${AR(18)} ⭐</div></div><span class="btn">ابدأ ➜</span></div>
+ <div class="grid">${STORIES.map((s,i)=>{const u=unlocked(i),k=stars(i);return `<div class="sc ${u?'':'lock'} ${i===nxt?'next':''}" onclick="${u?`openStory(${i})`:'lockMsg()'}"><span class="num">${AR(i+1)}</span><div class="em">${s.e}</div><h3>${s.t}</h3><div class="sk">${s.skill}</div><div class="st">${'⭐'.repeat(k)}${'☆'.repeat(3-k)}${(S.st[i]||{}).beat?' ⚡':''}</div></div>`}).join('')}</div>
+ <div class="badges">${BADGES.map(b=>`<span class="badge ${b[3](S)?'':'off'}">${b[1]} ${b[2]}</span>`).join('')}</div>
+ <div class="net" id="net"></div>`;
+ flush();
+}
+function lockMsg(){sNO();toast('🔒 أكمل القصّة التي قبلها بنجمتين لتفتح هذه القصّة!')}
+function toast(t){const m=$('#modal');m.innerHTML=`<div class="modal" onclick="this.remove()"><div class="box"><div style="font-size:24px">${t}</div><br><button class="btn">حسنًا</button></div></div>`}
+
+// ===== القصّة =====
+let cur=0,step=0,tash=true,timer=null,t0=0,elapsed=0,mode='';
+function openStory(i){cur=i;const x=st(i);step=!x.noor?0:!x.read?1:2;markDay();renderStory()}
+const STEPS=['🔤 سُلَّم القراءة','⏱️ اقرأ القصّة','🔎 كلماتي','💡 أفهم','🧩 قاعدتي','🏆 التحدّي الأخير'];
+function renderStory(){
+ stopTimer();const s=STORIES[cur],x=st(cur);
+ const doneStep=[!!x.noor,!!x.read,!!x.vq,!!x.s2,!!x.s3,!!x.re];
+ $('#app').innerHTML=`
+ <div class="shead"><button class="btn w" onclick="home()">→ القصص</button><h2>${s.e} ${s.t}</h2>
+  <label class="tog"><input type="checkbox" ${tash?'checked':''} onchange="tash=this.checked;renderStory()"> التشكيل</label>
+  <span class="pill" style="background:var(--ink);color:#fff">⭐ ${AR(S.pts)}</span></div>
+ <div class="steps">${STEPS.map((n,k)=>`<button class="${k===step?'on':''} ${doneStep[k]?'done':''}" onclick="goStep(${k})">${doneStep[k]?'✓ ':''}${n}</button>`).join('')}</div>
+ <div id="body"></div>`;
+ [stepNoor,stepRead,stepWords,stepComp,stepGram,stepReread][step]();
+}
+function goStep(k){if(k>1&&!st(cur).read){sNO();toast('⏱️ اقرأ القصّة بالمؤقّت أولًا!');return}step=k;renderStory()}
+
+// ===== المقاطع الصوتية (على طريقة نور البيان) =====
+// القاعدة: متحرّك + ساكن = مقطع · متحرّك + حرف مدّ = مقطع · متحرّك وحده = مقطع · المشدّد = حرف ساكن + حرف متحرّك.
+// تقطيع صوتي: متحرك+ساكن = مقطع، متحرك+مد = مقطع، متحرك وحده = مقطع. المشدد = ساكن + متحرك.
+const VOW=/[ً-ِٰ]/; // فتحة ضمة كسرة تنوين ألف خنجرية
+const SHD='ّ',SUK='ْ';
+const MADD='اويى';
+function sylls(word){
+ word=word.replace(/^([وف]?[\u064B-\u0652]*)ه(?=ذ)/,'$1ه\u0670');
+ const L=[];for(const ch of word){if(/[ً-ْٰ]/.test(ch)&&L.length)L[L.length-1].m+=ch;else if(ch!=='ـ')L.push({c:ch,m:''})}
+ const out=[];let i=0;
+ // «ال» في أول الكلمة مع حرف جرّ أو عطف قبلها
+ const al=word.replace(/[ً-ْ]/g,'').match(/^([وفبكل])?ال/);
+ if(al&&L.length>(al[1]?3:2)+1){const n=(al[1]?1:0)+2;let s=L.slice(0,n).map(x=>x.c+x.m).join('');
+  const nx=L[n];if(nx.m.includes(SHD)){s+=nx.c+SUK;out.push(s);L[n]={c:nx.c,m:nx.m.replace(SHD,'')};}
+  else out.push(s);
+  i=n}
+ for(;i<L.length;i++){let {c,m}=L[i];
+  const last=out.length-1;
+  if(m.includes(SHD)){ // المشدّد: نصفه الأوّل ساكن يلحق بما قبله
+   if(out.length)out[last]+=c+SUK;else out.push(c+SUK);
+   out.push(c+m.replace(SHD,''));continue}
+  if(VOW.test(m)||c==='آ'){out.push(c+m);continue}
+  if(m.includes(SUK)){if(out.length)out[last]+=c+m;else out.push(c+m);continue}
+  // حرف بلا حركة
+  if(!out.length){out.push(c);continue}
+  const nxt=L[i+1];
+  const pm=i?L[i-1].m.replace('\u0651',''):'';
+  const isMadd=c==='ا'||c==='ى'||(c==='و'&&(!pm||pm.includes('\u064F')||pm.includes('\u064E')))||(c==='ي'&&(!pm||pm.includes('\u0650')||pm.includes('\u064E')));
+  if(isMadd){out[last]+=c;continue}         // حرف مدّ أو لين أو ألف وصل أو ألف فارقة
+  if(c==='ل'&&nxt&&nxt.m.includes(SHD)){out[last]+=c;continue}      // لام شمسية
+  if(!nxt){out[last]+=c;continue}                                  // آخر الكلمة بلا حركة = وقف
+  out.push(c)}                                                     // حرف غير مشكول وسط الكلمة نعدّه متحرّكًا
+ return out;
+}
+
+const SYC=['#e11d48','#2563eb','#16a34a','#ea580c','#9333ea'];
+const PUNC=/^([«"(]*)(.*?)([»".,،!؟:؛)]*)$/;
+function sylCount(t){return t.split(/\s+/).reduce((a,w)=>a+sylls(w.match(PUNC)[2]).length,0)}
+function sylHTML(text,sep){let n=0;const d=x=>tash?x:NOTASH(x);
+ return text.split(/\s+/).filter(Boolean).map(w=>{const m=w.match(PUNC);const sy=sylls(m[2]);
+  const inner=sy.map(x=>{const c=SYC[n%SYC.length],k=n++;return sep?`<span class="sy" data-n="${k}" style="color:${c};border-color:${c};background:${c}12">${esc(d(x))}</span>`:`<span style="color:${c}">${esc(d(x))}</span>`}).join('');
+  return `<span class="swd${sep?' sep':''}">${inner}</span>`}).join(sep?'<span class="gap"></span>':' ')}
+function itemTarget(t){return Math.ceil(sylCount(t)*1.2)+3}
+function vowelled(t){const L=NOTASH(t).replace(/[^ء-ي]/g,'').length,M=(t.match(/[ً-ْٰ]/g)||[]).length;return M>=L*0.55}
+const SECS=n=>AR(n)+' '+(n===1?'ثانية':n===2?'ثانيتين':n<=10?'ثوانٍ':'ثانية');
+
+// قارئ المقاطع العامّ: يُستعمل في سُلَّم القصّة وفي «تحدّي المقاطع»
+let SR=null;
+function srStart(cfg){SR=Object.assign({k:0,phase:0,tapped:0,retry:0,miss:[],t0:performance.now(),secs:[]},cfg);srItem()}
+function srItem(){SR.phase=0;SR.tapped=0;SR.it0=performance.now();srDraw()}
+function srDraw(){
+ const item=SR.items[SR.k],nw=item.split(/\s+/).length,fs=nw===1?100:nw===2?82:nw===3?70:nw<=6?58:50;
+ const total=sylCount(item),tg=itemTarget(item),rec=SR.oldRec;
+ let body,hint,act='';
+ if(SR.phase===0){body=sylHTML(item,true);hint='👆 اقرأ كلّ مقطع بصوت عالٍ واضغط عليه — من اليمين.'}
+ else body=sylHTML(item,false);
+ if(SR.phase===1){hint='🗣️ الآن اقرأ '+(nw>1?'الكلام كلّه متّصلًا':'الكلمة كاملة')+' بسرعة، ثمّ اضغط «اسمع».';act=`<button class="btn big g" onclick="srListen()">🔊 اسمع النطق الصحيح</button>`}
+ if(SR.phase===2){hint=`🎧 هل قرأتها مثله يا ${N()}؟`;act=`<button class="btn big g" onclick="srOk()">✅ قرأتها صحيحة</button> <button class="btn big o" onclick="srAgain()">🔁 أعيدها</button> <button class="btn w" onclick="say(SR.items[SR.k])">🔊</button>`}
+ if(SR.phase===3){const sec=SR.secs[SR.k],fast=sec<=tg,newRec=SR.newRec;
+  hint='';act=`<div class="win"><div style="font-size:34px">⏱️ قرأتها في <b>${SECS(sec)}</b></div>
+   <div style="font-size:21px;margin:6px 0">${fast?`⚡ أسرع من الهدف (${SECS(tg)})! +٢ ⭐`:`🎯 الهدف ${SECS(tg)} — في المرّة القادمة أسرع! +١ ⭐`}${newRec?'<br>🏅 رقم قياسي جديد يا '+N()+'!':rec?'<br>رقمك القياسي: '+SECS(rec):''}</div>
+   <button class="btn big" onclick="srNext()">${SR.k+1<SR.items.length?'➜ هيّا للتحدّي التالي':'🏁 النتيجة'}</button></div>`}
+ $(SR.el).innerHTML=`<div class="qz center" style="max-width:1000px">${SR.header(SR)}
+  <div class="tbar" style="justify-content:center;margin:6px 0"><span class="goal">🧩 ${AR(total)} ${total<=10?'مقاطع':'مقطعًا'}</span><span class="clock" style="font-size:30px;min-width:100px" id="iclk">${AR(SR.phase===3?SR.secs[SR.k]:Math.round((performance.now()-SR.it0)/1000))}</span><span class="goal">🎯 الهدف ${SECS(tg)}</span></div>
+  <div class="sylbox" style="font-size:${fs}px">${body}</div>
+  <div style="font-size:21px;margin-bottom:12px">${hint||''}</div><div id="nact">${act}</div></div>`;
+ clearInterval(SR.tick);if(SR.phase<2)SR.tick=setInterval(()=>{const c=$('#iclk');if(c&&SR&&SR.phase<2)c.textContent=AR(Math.round((performance.now()-SR.it0)/1000));else clearInterval(SR.tick)},400);
+ if(SR.phase===0){SR.total=total;document.querySelectorAll('.sylbox .sy').forEach(el=>el.onclick=()=>{
+  if(+el.dataset.n!==SR.tapped){sNO();el.classList.add('no');setTimeout(()=>el.classList.remove('no'),350);return}
+  el.classList.add('hit');beep(480+SR.tapped*45,.08);SR.tapped++;
+  if(SR.tapped===SR.total)setTimeout(()=>{SR.phase=1;srDraw()},350)})}
+}
+function srListen(){SR.secs[SR.k]=Math.max(1,Math.round((performance.now()-SR.it0)/1000));say(SR.items[SR.k]);SR.phase=2;srDraw()}
+function srAgain(){SR.retry++;SR.miss.push(NOTASH(SR.items[SR.k]));SR.phase=0;SR.tapped=0;SR.it0=performance.now();srDraw()}
+function srOk(){const item=SR.items[SR.k],sec=SR.secs[SR.k];S.rec=S.rec||{};const old=S.rec[item];
+ SR.newRec=!!old&&sec<old;SR.oldRec=old;if(!old||sec<old)S.rec[item]=sec;save();
+ const fast=sec<=itemTarget(item);sOK();addPts(fast?2:1,$('.sylbox'));if(fast||SR.newRec)burst($('.sylbox'),'⚡',6);
+ SR.phase=3;srDraw()}
+function srNext(){SR.k++;if(SR.k>=SR.items.length){clearInterval(SR.tick);SR.done(SR);return}srItem()}
+
+// ===== سُلَّم القراءة في القصّة =====
+function cleanW(w){return w.replace(/[«»"().,،!؟:؛]/g,'')}
+function storyWords(i){return STORIES[i].text.replace(/\{([^|}]+)\|[^}]+\}/g,'$1').split(/\s+/).map(cleanW).filter(w=>/[؀-ۿ]/.test(w))}
+function ladder(i){
+ const s=STORIES[i],W=storyWords(i);
+ const gw=Object.values(s.g).map(g=>g[0]).filter(w=>!/[\/ ]/.test(w));
+ const one=gw.sort((a,b)=>NOTASH(b).length-NOTASH(a).length).filter((w,k,a)=>a.indexOf(w)===k).slice(0,4);
+ // نأخذ الكلمات المتجاورة من داخل العبارة نفسها فقط (لا نقطع عند علامات الترقيم)
+ const phr=s.text.replace(/\{([^|}]+)\|[^}]+\}/g,'$1').split(/[،.!؟:«»\n]/).map(p=>p.trim().split(/\s+/).filter(w=>/[؀-ۿ]/.test(w))).filter(p=>p.length);
+ const chunk=(n,cnt)=>{const exact=phr.filter(p=>p.length===n),longer=phr.filter(p=>p.length>n);
+  const FW=['في','مع','عن','إلى','الى','على','يا','أن','من','لن','عند','ثم','كان','كانت','بعد'];
+  const okEnd=ws=>!FW.includes(NOTASH(ws[ws.length-1]).replace(/^[وف]/,''))&&!FW.includes(NOTASH(ws[ws.length-1]));
+  const win=p=>{for(let a=0;a+n<=p.length;a++){const w=p.slice(a,a+n);if(okEnd(w))return w.join(' ')}return null};
+  const pool=exact.filter(okEnd).map(p=>p.join(' ')).concat(longer.map(win).filter(Boolean));
+  const r=[];const stepK=Math.max(1,Math.floor(pool.length/cnt));for(let k=0;k<pool.length&&r.length<cnt;k+=stepK)if(!r.includes(pool[k]))r.push(pool[k]);return r};
+ const sents=s.text.replace(/\{([^|}]+)\|[^}]+\}/g,'$1').split(/[.!؟\n]/).map(x=>x.replace(/[«»"]/g,'').trim()).filter(x=>{const n=x.split(/\s+/).length;return n>=4&&n<=9});
+ return [
+  {t:'١ كلمة',items:one,kind:'syl'},
+  {t:'٢ كلمتان',items:chunk(2,3),kind:'syl'},
+  {t:'٣ ثلاث كلمات',items:chunk(3,2),kind:'word'},
+  {t:'٤ جملة كاملة',items:sents.slice(0,2),kind:'sent'}];
+}
+
+function stepNoor(){
+ const L=ladder(cur),items=[],rungOf=[];L.forEach((r,j)=>r.items.forEach(it=>{items.push(it);rungOf.push(j)}));
+ $('#body').innerHTML=`<div class="rule">🔤 <b>سُلَّم القراءة:</b> كلّ <b style="color:#e11d48">مقطع</b> <b style="color:#2563eb">بلون</b> <b style="color:#16a34a">مختلف</b>. اقرأ المقطع بصوت عالٍ واضغط عليه، ثمّ اقرأ الكلمة كاملة متّصلة. نصعد: كلمة ← كلمتان ← ثلاث كلمات ← جملة.<div class="en">Each coloured part is one syllable. Read it aloud and tap it, then read the whole word.</div></div><div id="nb"></div>`;
+ srStart({el:'#nb',items,
+  header:sr=>{const r=rungOf[sr.k],rk=items.slice(0,sr.k).filter((_,q)=>rungOf[q]===r).length;return `<div class="tbar" style="justify-content:center">${L.map((x,j)=>`<span class="goal" style="${j===r?'background:var(--ink);color:#fff':j<r?'background:#d1fae5':''}">${j<r?'✅':j===r?'🪜':'🔒'} ${x.t}</span>`).join('')}</div><div class="qn">${L[r].t} — ${AR(rk+1)} من ${AR(L[r].items.length)} · المجموع ⏱️ <span>${AR(Math.round((performance.now()-sr.t0)/1000))}</span> ث</div>`},
+  done:sr=>{const sec=Math.round((performance.now()-sr.t0)/1000),x=st(cur),prev=x.noor;
+   let msg='';if(!prev){addPts(10);msg='+١٠ ⭐ صعدت السُّلَّم كلّه!'}else if(sec<prev){addPts(5);msg=`⚡ أسرع من المرّة السابقة بـ ${SECS(prev-sec)}! +٥ ⭐`}else msg='💪 جرّب مرّة أخرى لتكسر رقمك!';
+   x.noor=prev?Math.min(prev,sec):sec;x.noorRetry=sr.retry;save();
+   report('quiz',cur,{part:'noor',sec,best:x.noor,retry:sr.retry,miss:sr.miss,items:sr.secs});
+   doneScreen(`🪜 أحسنت يا ${N()}! صعدت سُلَّم القراءة في <b>${SECS(sec)}</b>${sr.retry?` (أعدت ${AR(sr.retry)} مرّة)`:' بلا إعادة! 💯'}<br>${msg}<br><br>الآن أنت جاهز لقراءة القصّة كاملة!`,['⏱️ اقرأ القصّة',()=>{step=1;renderStory()}])}});
+}
+
+// ===== تحدّي المقاطع (مسابقة مستقلّة بمستويات) =====
+const SYLV=[
+ ['🐣','كلمات قصيرة','كلمة من مقطعين أو ثلاثة',t=>t.split(' ').length===1&&sylCount(t)<=3],
+ ['🐥','كلمات طويلة','كلمة من أربعة مقاطع أو أكثر',t=>t.split(' ').length===1&&sylCount(t)>=4],
+ ['🦊','كلمتان','كلمتان معًا',t=>t.split(' ').length===2],
+ ['🐯','ثلاث كلمات','ثلاث كلمات معًا',t=>t.split(' ').length===3],
+ ['🦁','جملة قصيرة','جملة من ٤ إلى ٦ كلمات',t=>{const n=t.split(' ').length;return n>=4&&n<=6}],
+ ['🦅','جملة طويلة','جملة من ٧ إلى ١٠ كلمات',t=>{const n=t.split(' ').length;return n>=7&&n<=10}]];
+let SYPOOL=null;
+function sylPool(){if(SYPOOL)return SYPOOL;const ks=Object.keys(AUDIO).filter(t=>!/[\/—]/.test(t)&&vowelled(t));SYPOOL=SYLV.map(l=>ks.filter(l[3]));return SYPOOL}
+const ROUND=5;
+function sylUnlocked(l){return l===0||((S.syl||{})[l-1]||{}).stars>=2}
+function sylHome(){stopTimer();S.syl=S.syl||{};const P=sylPool();markDay();
+ $('#app').innerHTML=`<div class="shead"><button class="btn w" onclick="home()">→ القصص</button><h2>🎯 تحدّي المقاطع</h2><label class="tog"><input type="checkbox" ${tash?'checked':''} onchange="tash=this.checked;sylHome()"> التشكيل</label><span class="pill" style="background:var(--ink);color:#fff">⭐ ${AR(S.pts)}</span></div>
+ <div class="rule">🎯 في كلّ تحدٍّ ${AR(ROUND)} بطاقات. اقرأ المقاطع الملوّنة، ثمّ الكلمة كاملة، وحاول أن تسبق الهدف! احصل على ⭐⭐ لتفتح التحدّي التالي.</div>
+ <div class="grid">${SYLV.map((l,i)=>{const r=S.syl[i]||{},u=sylUnlocked(i);return `<div class="sc ${u?'':'lock'}" onclick="${u?`sylRound(${i})`:'sylLock()'}"><span class="num">${AR(i+1)}</span><div class="em">${l[0]}</div><h3>${l[1]}</h3><div class="sk">${l[2]} · ${AR(P[i].length)} بطاقة</div><div class="st">${'⭐'.repeat(r.stars||0)}${'☆'.repeat(3-(r.stars||0))}</div><div class="sk">${r.best?'🏅 أفضل وقت: '+SECS(r.best):'لم تبدأ بعد'}</div></div>`}).join('')}</div>`}
+function sylLock(){sNO();toast('🔒 احصل على نجمتين في التحدّي الذي قبله لتفتح هذا!')}
+function sylRound(l){const items=shuffle(sylPool()[l]).slice(0,ROUND),T=items.reduce((a,t)=>a+itemTarget(t),0);
+ $('#app').innerHTML=`<div class="shead"><button class="btn w" onclick="clearInterval(SR&&SR.tick);sylHome()">→ التحدّيات</button><h2>${SYLV[l][0]} التحدّي ${AR(l+1)}: ${SYLV[l][1]}</h2><span class="pill" style="background:var(--ink);color:#fff">⭐ ${AR(S.pts)}</span></div><div id="nb"></div>`;
+ srStart({el:'#nb',items,
+  header:sr=>`<div class="qn" style="font-size:20px">البطاقة ${AR(sr.k+1)} من ${AR(items.length)} ${items.map((_,q)=>q<sr.k?'🟢':q===sr.k?'🟡':'⚪').join('')}</div>`,
+  done:sr=>{const sec=sr.secs.reduce((a,b)=>a+b,0);let stars=sec<=T?3:sec<=T*1.5?2:1;if(sr.retry>=2)stars=Math.max(1,stars-1);
+   S.syl=S.syl||{};const r=S.syl[l]||{},prevBest=r.best;const nb=!prevBest||sec<prevBest;
+   S.syl[l]={stars:Math.max(r.stars||0,stars),best:nb?sec:prevBest,n:(r.n||0)+1};addPts(stars*3);save();
+   report('quiz',49,{part:'syl',level:l+1,sec,target:T,stars,retry:sr.retry,miss:sr.miss});
+   const open=stars>=2&&l+1<SYLV.length;
+   doneScreen(`${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}<br>🏁 أنهيت التحدّي ${AR(l+1)} يا ${N()} في <b>${SECS(sec)}</b><br><span style="font-size:19px">الهدف ${SECS(T)}${nb&&prevBest?' · 🏅 رقم قياسي جديد! كنت '+SECS(prevBest):''}${sr.retry?' · أعدت '+AR(sr.retry)+' مرّة':' · بلا إعادة 💯'}</span><br>+${AR(stars*3)} ⭐`,
+    open?['➜ هيّا للتحدّي التالي',()=>sylRound(l+1)]:stars<2?['🔁 أعد التحدّي واحصل على نجمتين',()=>sylRound(l)]:['🎯 التحدّيات',sylHome],
+    ['🔁 أعد لتكسر رقمك',()=>sylRound(l)])}});
+}
+
+function storyHTML(){
+ const s=STORIES[cur],x=st(cur),unk=x.unk||[];
+ return s.text.trim().split('\n').map(p=>{
+  p=p.replace(/\{([^|}]+)\|([^}]+)\}/g,(m,a,b)=>'{'+a.replace(/ /g,'¦')+'|'+b+'}');
+  return '<p>'+p.split(/\s+/).map(ch=>{
+   const m=ch.match(/^(.*?)\{([^|}]+)\|([^}]+)\}(.*)$/);
+   if(m){const w=m[2].replace(/¦/g,' ');const d=tash?w:NOTASH(w);return esc(m[1])+`<span class="w g ${unk.includes(NOTASH(w))?'unk':''}" data-k="${m[3]}" data-w="${esc(w)}">${esc(d)}</span>`+esc(m[4])}
+   const core=ch.replace(/^[«"(]+|[»".,،!؟:؛)]+$/g,'');const pre=ch.slice(0,ch.indexOf(core)),post=ch.slice(ch.indexOf(core)+core.length);
+   if(!core)return esc(ch);
+   return esc(pre)+`<span class="w ${unk.includes(NOTASH(core))?'unk':''}" data-w="${esc(core)}">${esc(tash?core:NOTASH(core))}</span>`+esc(post)}).join(' ')+'</p>'}).join('');
+}
+function bindWords(){document.querySelectorAll('.text .w').forEach(el=>el.onclick=()=>showWord(el))}
+function sideHTML(){return `<div class="side" id="side"><div class="wc" id="wc"><div class="hint">👆 اضغط على أيّ كلمة<br>لترى معناها وصورتها.<br><br>الكلمات <span class="w g">الملوّنة</span> لها صورة ومعنى.</div></div>
+ <div class="unkbox"><b>🙋 كلمات لا أعرفها: <span id="uc">${AR((st(cur).unk||[]).length)}</span></b><div id="ul">${(st(cur).unk||[]).map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</div></div></div>`}
+function showWord(el){
+ document.querySelectorAll('.w.sel').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');
+ const s=STORIES[cur],k=el.dataset.k,w=el.dataset.w,g=k&&s.g[k],key=NOTASH(w),x=st(cur),isU=(x.unk||[]).includes(key);
+ let h;
+ if(g)h=`<div class="pic">${g[3]}</div><div class="ww">${esc(g[0])}</div><div class="mean">${esc(g[1])}</div><div class="en">${esc(g[2])}</div><div class="ex">✍️ ${esc(g[4])}</div>`;
+ else h=`<div class="pic">💬</div><div class="ww">${esc(w)}</div><div class="mean" style="color:var(--mut)">إذا لم تعرف معناها اضغط «لا أعرفها» وسيشرحها لك معلّمك.</div>`;
+ h+=`<div class="row"><button class="btn w" onclick="say('${esc(w).replace(/'/g,'')}')">🔊 اسمع</button>${g?`<button class="btn w" onclick="say('${esc(g[4]).replace(/'/g,'')}')">🔊 الجملة</button>`:''}
+  <button class="btn ${isU?'g':'o'}" onclick="toggleUnk('${esc(key)}')">${isU?'✅ عرفتها الآن':'🙋 لا أعرفها'}</button>
+  <button class="btn w closer" onclick="$('#side').classList.remove('open')">✖</button></div>`;
+ $('#wc').innerHTML=h;$('#side').classList.add('open');
+ if(g&&!(x.seen||[]).includes(k)){x.seen=(x.seen||[]).concat(k);S.learned++;save()}
+}
+function toggleUnk(key){const x=st(cur);x.unk=x.unk||[];const i=x.unk.indexOf(key);if(i>=0)x.unk.splice(i,1);else{x.unk.push(key);beep(520)}save();
+ document.querySelectorAll('.text .w').forEach(e=>e.classList.toggle('unk',x.unk.includes(NOTASH(e.dataset.w))));
+ $('#uc').textContent=AR(x.unk.length);$('#ul').innerHTML=x.unk.map(w=>`<span class="chip">${esc(w)}</span>`).join('');
+ const sel=document.querySelector('.w.sel');if(sel)showWord(sel)}
+
+// --- ١) القراءة بالمؤقّت
+function readerLayout(top,after){return `<div class="lay"><div><div class="paper">${top}<div class="text" id="txt">${storyHTML()}</div></div>${after||''}</div>${sideHTML()}</div>`}
+function stepRead(){
+ const x=st(cur),T=targetSec(cur);
+ $('#body').innerHTML=readerLayout(`<div class="tbar"><div class="clock" id="clk">${AR(0)}</div>
+  <span class="goal">🎯 التحدّي: أقلّ من <b>${AR(T)}</b> ثانية</span>${x.read?`<span class="goal">🏁 وقتك السابق: <b>${AR(x.read)}</b> ثانية</span>`:''}
+  <button class="btn g big" id="go" onclick="startRead('first')">▶️ ابدأ</button><button class="btn o big hide" id="stop" onclick="endRead()">⏹️ انتهيت!</button></div>
+  <div style="font-size:18px;color:var(--mut);margin-bottom:8px">📣 اقرأ القصّة <b>بصوت عالٍ</b>. اضغط «ابدأ»، وعندما تنتهي اضغط «انتهيت!». عدد كلماتها: ${AR(words(cur))} كلمة.</div>`,'<div id="rr"></div>');
+ $('#txt').classList.add('blur');bindWords();
+}
+function startRead(m){mode=m;$('#txt').classList.remove('blur');$('#go').classList.add('hide');$('#stop').classList.remove('hide');t0=performance.now();sOK();
+ timer=setInterval(()=>{elapsed=Math.round((performance.now()-t0)/1000);$('#clk').textContent=AR(elapsed)},250)}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+function endRead(){
+ stopTimer();const sec=Math.max(1,Math.round((performance.now()-t0)/1000)),x=st(cur),T=targetSec(cur),wpm=Math.round(words(cur)/sec*60);
+ $('#stop').classList.add('hide');
+ if(wpm>170){sNO();$('#txt').classList.add('blur');$('#go').classList.remove('hide');$('#clk').textContent=AR(0);
+  $('#rr').innerHTML=`<div class="res" style="background:#fff7ed;border-color:#f97316">🤔 ${AR(sec)} ثانية فقط؟ هذا أسرع من أيّ قارئ يا ${N()}!<br>اقرأ <b>كلّ</b> الكلمات <b>بصوت عالٍ</b>، ثمّ اضغط «انتهيت». اضغط «ابدأ» لتحاول مرّة أخرى.</div>`;return}
+ let msg='',pts=0;
+ if(mode==='first'){
+  const firstTime=!x.read;x.read=sec;x.wpm=wpm;if(firstTime)pts+=10;
+  if(sec<=T){pts+=10;msg=`🔥 رائع يا ${N()}! نجحت في التحدّي!`}else msg=`💪 أحسنت يا ${N()}! في المرّة القادمة حاول أن تقرأ في أقلّ من ${AR(T)} ثانية.`;
+  report('read',cur,{sec,wpm,words:words(cur),target:T,tashkeel:tash,first:firstTime});
+ }else{
+  const prev=x.read;x.re=sec;let beat=sec<prev;
+  if(beat&&!x.beat){x.beat=1;pts+=15}
+  if(!tash&&!x.nota){x.nota=1;pts+=10}
+  msg=beat?`⚡ يا سلام يا ${N()}! أسرع من المرّة الأولى بـ ${AR(prev-sec)} ثانية! أنت تتحسّن!`:`👏 أحسنت يا ${N()}! القراءة الثانية تجعلك أقوى. حاول مرّة أخرى لتكسر رقمك!`;
+  if(!tash)msg+='<br>🧠 وقرأت بلا تشكيل! هذا مستوى الأبطال.';
+  report('reread',cur,{sec,wpm,first:prev,beat,tashkeel:tash});
+ }
+ addPts(pts);save();sWIN();burst($('#clk'));
+ $('#rr').innerHTML=`<div class="res">⏱️ قرأت القصّة في <b>${AR(sec)}</b> ثانية — سرعتك <b>${AR(wpm)}</b> كلمة في الدقيقة<br>${msg}<br>+${AR(pts)} ⭐<br><br>
+ ${mode==='first'?`<div style="font-size:21px">🙋 هل هناك كلمات لا تعرف معناها؟ اضغط عليها في القصّة، ثمّ:</div><br><button class="btn big" onclick="goStep(2)">🔎 هيّا نتعلّم الكلمات</button>`:`<button class="btn big" onclick="finishStory()">🏁 أنهيت القصّة</button>`}</div>`;
+}
+
+// --- ٢) كلماتي
+function stepWords(){
+ const x=st(cur);
+ $('#body').innerHTML=readerLayout(`<div style="font-size:19px;margin-bottom:8px">🔎 اضغط على <b>كلّ كلمة لا تعرف معناها</b>، واقرأ بطاقتها، ثمّ اضغط «🙋 لا أعرفها» لتصل إلى معلّمك. الكلمات الملوّنة لها صورة.</div>`,
+ `<div class="res" style="background:#f5f3ff;border-color:var(--pri)">🙋 عدد الكلمات التي لا أعرفها: <b id="uc2">${AR((x.unk||[]).length)}</b><br><br><button class="btn big" onclick="sendWords()">✅ تعلّمتها! اختبرني</button></div>`);
+ bindWords();
+}
+function sendWords(){const x=st(cur);report('words',cur,{unknown:x.unk||[],count:(x.unk||[]).length});vocabQuiz()}
+function vocabQuiz(){
+ const s=STORIES[cur],x=st(cur),keys=Object.keys(s.g),unkK=keys.filter(k=>(x.unk||[]).includes(NOTASH(s.g[k][0]))||(x.unk||[]).some(u=>NOTASH(s.g[k][0]).includes(u)));
+ const pick=shuffle(unkK).concat(shuffle(keys.filter(k=>!unkK.includes(k)))).slice(0,4);
+ const qs=pick.map((k,n)=>{const g=s.g[k],others=shuffle(keys.filter(o=>o!==k)).slice(0,2);
+  return n%2===0?{q:`<span class="pic">${g[3]}</span>ما الكلمة المناسبة للصورة؟`,o:[g[0],...others.map(o=>s.g[o][0])],a:0,say:g[0]}
+   :{q:`ما معنى «${g[0]}»؟`,o:[g[1],...others.map(o=>s.g[o][1])],a:0,say:g[0]}});
+ runQuiz('🔎 اختبار الكلمات',qs,(ok,tot,wrong)=>{x.vq=[ok,tot];save();report('quiz',cur,{part:'vocab',ok,tot,wrong});step=3;renderStory()});
+}
+
+// --- ٣) الفهم
+function stepComp(){
+ const s=STORIES[cur];
+ runQuiz('💡 أسئلة الفهم',s.q.map(q=>({q:q[0],o:q[1],a:q[2]})),(ok,tot,wrong)=>{
+  const x=st(cur);x.cq=[ok,tot];const v=x.vq||[0,0];const ratio=(ok+v[0])/(tot+v[1]||1);
+  let msg='';if(ratio>=0.7&&!x.s2){x.s2=1;addPts(10);msg='⭐ حصلت على النجمة الثانية!'}
+  if(ok===tot&&v[0]===v[1]&&(x.gq?x.gq[0]===x.gq[1]:true))x.perfect=1;
+  save();report('quiz',cur,{part:'comp',ok,tot,wrong});
+  doneScreen(`💡 أجبت ${AR(ok)} من ${AR(tot)} صحيحة. ${msg||(ratio<0.7?'أعد قراءة القصّة وحاول مرّة أخرى لتحصل على النجمة!':'')}`,ratio>=0.7?['🧩 إلى القاعدة',()=>{step=4;renderStory()}]:['🔁 حاول مرّة أخرى',()=>{step=3;renderStory()}])});
+}
+
+// --- ٤) القاعدة
+function stepGram(){
+ const s=STORIES[cur];
+ const qs=s.gr.map(q=>({q:q[0],o:q[1],a:q[2]}));
+ runQuiz('🧩 '+s.skill,qs,(ok,tot,wrong)=>{buildTask((bok)=>{
+  const x=st(cur);const all=ok+(bok?1:0),T=tot+1;x.gq=[all,T];let msg='';
+  if(all/T>=0.75&&!x.s3){x.s3=1;addPts(10);msg='⭐ حصلت على النجمة الثالثة!'}
+  save();report('quiz',cur,{part:'grammar',ok:all,tot:T,wrong,skill:s.skill});
+  doneScreen(`🧩 أجبت ${AR(all)} من ${AR(T)} صحيحة. ${msg||(all/T<0.75?'راجع القاعدة وحاول مرّة أخرى!':'')}`,['🏆 إلى التحدّي الأخير',()=>{step=5;renderStory()}]);
+ })},`<div class="rule">📌 ${s.rule}<div class="en">💡 ${s.ruleEn}</div></div>`);
+}
+function buildTask(cb){
+ const s=STORIES[cur],right=s.build;let picked=[],pool=shuffle(right.map((w,i)=>({w,i})));
+ if(pool.every((p,k)=>p.i===k))pool.reverse();
+ const draw=()=>{$('#body').innerHTML=`<div class="qz"><div class="qn">🧱 تحدّي ترتيب الجملة</div><div class="qq">رتّب الكلمات لتصنع جملة من القصّة:</div>
+  <div class="tiles ansline">${picked.map((p,k)=>`<button class="tile" onclick="unpick(${k})">${esc(tash?p.w:NOTASH(p.w))}</button>`).join('')}</div>
+  <div class="tiles">${pool.map((p,k)=>`<button class="tile" onclick="pickT(${k})">${esc(tash?p.w:NOTASH(p.w))}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`};
+ window.pickT=k=>{picked.push(pool.splice(k,1)[0]);draw();if(!pool.length){const ok=picked.every((p,k)=>p.w===right[k]);
+  if(ok){sOK();burst(document.querySelector('.ansline'));$('#fb').innerHTML=`✅ ممتاز يا ${N()}! <br>«`+esc(right.join(' '))+'»';say(right.join(' '));setTimeout(()=>cb(true),1800)}
+  else{sNO();$('#fb').innerHTML='❌ ليس هذا الترتيب. الصحيح: «'+esc(right.join(' '))+'»';setTimeout(()=>cb(false),2600)}}};
+ window.unpick=k=>{pool.push(picked.splice(k,1)[0]);draw()};draw();
+}
+
+// --- ٥) التحدّي الأخير: قراءة ثانية
+function stepReread(){
+ const x=st(cur);
+ $('#body').innerHTML=readerLayout(`<div class="tbar"><div class="clock" id="clk">${AR(0)}</div>
+  <span class="goal">🏁 رقمك الأوّل: <b>${AR(x.read)}</b> ثانية — هل تكسره؟</span>
+  <button class="btn g big" id="go" onclick="startRead('re')">▶️ ابدأ</button><button class="btn o big hide" id="stop" onclick="endRead()">⏹️ انتهيت!</button></div>
+  <div style="font-size:18px;color:var(--mut);margin-bottom:8px">🏆 اقرأ القصّة مرّة ثانية <b>بصوت عالٍ</b> وحاول أن تكون أسرع. ${tash?'💡 تحدٍّ أصعب: أزل علامة «التشكيل» في الأعلى واقرأ بلا تشكيل لتحصل على وسام 🧠!':''}</div>`,'<div id="rr"></div>');
+ $('#txt').classList.add('blur');bindWords();
+}
+function finishStory(){const x=st(cur);report('done',cur,{stars:stars(cur),read:x.read,re:x.re,unknown:x.unk||[],vq:x.vq,cq:x.cq,gq:x.gq,pts:S.pts});
+ sWIN();burst(document.body,'🎉',24);
+ const nxt=cur+1<STORIES.length&&unlocked(cur+1);
+ doneScreen(`🎉 أحسنت يا ${esc(S.name||'بطل')}! أنهيت قصّة «${STORIES[cur].t}»<br><span style="font-size:44px">${'⭐'.repeat(stars(cur))}${'☆'.repeat(3-stars(cur))}</span>`,nxt?['📖 القصّة التالية',()=>openStory(cur+1)]:['🏠 كلّ القصص',home])}
+
+// ===== محرّك الأسئلة =====
+function runQuiz(title,qs,cb,pre){
+ let k=0,ok=0,tries=0,wrong=[];
+ const order=qs.map(q=>{const o=q.o.map((t,i)=>({t,i}));const sh=shuffle(o);return Object.assign({},q,{sh})});
+ const draw=()=>{const q=order[k];
+  $('#body').innerHTML=`${pre||''}<div class="qz"><div class="qn">${title} — سؤال ${AR(k+1)} من ${AR(order.length)}</div>
+  <div class="qq">${q.q}</div><div class="opts">${q.sh.map((o,j)=>`<button class="opt" data-j="${j}">${esc(tash?o.t:NOTASH(o.t))}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.sh[+b.dataset.j];
+   if(o.i===q.a){b.classList.add('ok');sOK();if(tries===0){ok++;addPts(2)}$('#fb').textContent=CHEER()[k%5];if(q.say)say(q.say);
+    document.querySelectorAll('.opt').forEach(x=>x.disabled=true);setTimeout(()=>{k++;tries=0;k<order.length?draw():cb(ok,order.length,wrong)},1100)}
+   else{b.classList.add('no');b.disabled=true;sNO();if(tries===0)wrong.push(NOTASH(q.q.replace(/<[^>]+>/g,'')).slice(0,60));tries++;$('#fb').textContent=`🤔 حاول مرّة أخرى يا ${N()}، أنت تستطيع!`}})};
+ draw();
+}
+function doneScreen(t,act,act2){($('#body')||$('#nb')).innerHTML=`<div class="qz center"><div class="big-emoji">🎉</div><div style="font-size:24px;line-height:1.8">${t}</div><br><button class="btn big" id="nx">${act[0]}</button>${act2?` <button class="btn big w" id="nx2">${act2[0]}</button>`:''}</div>`;$('#nx').onclick=act[1];if(act2)$('#nx2').onclick=act2[1];sWIN()}
+
+// ===== رسالة للمعلّم (بديل يعمل دائمًا) =====
+function report_msg(){
+ let t=`📚 تقرير تحدّي القصص — ${S.name}\nالنقاط: ${S.pts} | المستوى: ${level().l[1]}\n`;
+ STORIES.forEach((s,i)=>{const x=S.st[i];if(!x||!x.read)return;
+  t+=`\n${i+1}) ${NOTASH(s.t)} ${'⭐'.repeat(stars(i))}\n- القراءة الأولى: ${x.read} ث (${x.wpm} كلمة/د)${x.re?` | الثانية: ${x.re} ث`:''}\n`;
+  if(x.vq)t+=`- الكلمات: ${x.vq[0]}/${x.vq[1]}`;if(x.cq)t+=` | الفهم: ${x.cq[0]}/${x.cq[1]}`;if(x.gq)t+=` | القاعدة: ${x.gq[0]}/${x.gq[1]}`;
+  if(x.unk&&x.unk.length)t+=`\n- كلمات لا يعرفها: ${x.unk.join('، ')}`;t+='\n'});
+ if(navigator.share)navigator.share({text:t}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t);toast('📋 نُسخ التقرير. الصقه في رسالة لمعلّمك.')}
+}
+
+// ===== البداية =====
+function askName(){$('#modal').innerHTML=`<div class="modal"><div class="box"><div class="big-emoji">🦸</div><div style="font-size:26px">أهلًا بك في <b>تحدّي القصص</b>!<br>ما اسمك يا بطل؟</div>
+ <input id="nm" maxlength="30" placeholder="اكتب اسمك"><button class="btn big" onclick="setName()">هيّا نبدأ! 🚀</button></div></div>`;setTimeout(()=>$('#nm').focus(),100)}
+function setName(){const v=$('#nm').value.trim();if(!v){sNO();return}S.name=v;save();$('#modal').innerHTML='';home()}
+if(location.hash==='#reset'){localStorage.removeItem(KEY);S=load();history.replaceState(null,'',location.pathname)}
+home();
+</script>
+</body>
+</html>
